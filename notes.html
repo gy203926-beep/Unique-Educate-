@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Material - Learn with Unique Educate</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
+    <style>
+        body {
+            display: block;
+            background: #f4f6f9;
+            padding-bottom: 80px;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 0;
+            width: 35px;
+            height: 35px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .select-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .select-card {
+            background: #fff;
+            padding: 20px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .select-card:hover {
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+        }
+
+        .select-card h3 {
+            font-size: 16px;
+            color: #1e3c72;
+            margin: 0 0 6px;
+        }
+
+        .select-card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* ADMIN UPLOAD */
+        .admin-upload-box {
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            border-left: 4px solid #d9534f;
+        }
+
+        .admin-upload-box h3 {
+            margin: 0 0 15px;
+            font-size: 15px;
+            color: #d9534f;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #d5d9df;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #1e3c72;
+        }
+
+        .upload-note {
+            background: #f7f9fc;
+            border-radius: 6px;
+            padding: 9px;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .upload-btn {
+            width: 100%;
+            background: #1e3c72;
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .progress-box {
+            display: none;
+            margin-top: 12px;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 7px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #1e3c72;
+            transition: width 0.2s;
+        }
+
+        /* CONTENT */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+        }
+
+        .section-box h3 {
+            font-size: 15px;
+            color: #1e3c72;
+            margin: 0 0 12px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 8px;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .item-info h4 {
+            font-size: 13px;
+            color: #333;
+            margin: 0 0 3px;
+            word-break: break-word;
+        }
+
+        .item-info p {
+            font-size: 10px;
+            color: #777;
+            margin: 0;
+        }
+
+        .action-btns {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .view-btn,
+        .delete-btn {
+            padding: 6px 9px;
+            border: none;
+            border-radius: 5px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .view-btn {
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        .view-btn:hover {
+            opacity: 0.9;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .delete-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+            min-width: 55px;
+        }
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .empty-message {
+            font-size: 12px;
+            color: #777;
+            text-align: center;
+            padding: 15px 5px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            padding: 10px;
+            background: #fff5f5;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .select-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .item-card {
+                align-items: flex-start;
+            }
+
+            .action-btns {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .select-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1 id="page-title">Study Material</h1>
+    </div>
+
+    <div class="container" id="main-container">
+        <div id="dynamic-notes-view"></div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+
+        <a href="home.html" class="nav-item">
+            <span>🏠</span>
+            Home
+        </a>
+
+        <a href="notes.html" class="nav-item active">
+            <span>📚</span>
+            Notes
+        </a>
+
+        <a href="test.html" class="nav-item">
+            <span>📝</span>
+            Test
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span>👤</span>
+            Profile
+        </a>
+
+    </div>
+
+
+    <script>
+
+        /* =====================================================
+           FIREBASE CONFIGURATION
+        ===================================================== */
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+            authDomain: "learn-with-unique-educate.firebaseapp.com",
+            projectId: "learn-with-unique-educate",
+            storageBucket: "learn-with-unique-educate.firebasestorage.app",
+            messagingSenderId: "64004571178",
+            appId: "1:64004571178:web:8b528a06ec0084aa458353",
+            measurementId: "G-WXEGX4Y38V"
+        };
+
+
+        /* =====================================================
+           FIREBASE INITIALIZATION
+        ===================================================== */
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const storage = firebase.storage();
+
+
+        /* =====================================================
+           URL PARAMETERS
+        ===================================================== */
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const category = urlParams.get("cat");
+        const subClass = urlParams.get("sub");
+
+
+        /* =====================================================
+           PAGE ELEMENTS
+        ===================================================== */
+
+        const pageTitle = document.getElementById("page-title");
+        const dynamicView = document.getElementById("dynamic-notes-view");
+
+
+        /*
+          अभी पुराने project structure के अनुसार localStorage
+          role रखा गया है।
+
+          बाद में Firebase Security Rules और Firestore role
+          verification के साथ इसे पूरी तरह secure करेंगे।
+        */
+
+        const userRole = localStorage.getItem("userRole");
+
+
+        /* =====================================================
+           PAGE LOAD
+        ===================================================== */
+
+        window.addEventListener("load", function () {
+
+            if (!category) {
+
+                showCategories();
+
+            }
+
+            else if (category === "Class Wise" && !subClass) {
+
+                showClasses();
+
+            }
+
+            else if (category === "Competitive Exams" && !subClass) {
+
+                showCompetitiveExams();
+
+            }
+
+            else {
+
+                showStudyPortal();
+
+            }
+
+        });
+
+
+        /* =====================================================
+           CATEGORY PAGE
+        ===================================================== */
+
+        function showCategories() {
+
+            pageTitle.innerText = "Study Material";
+
+            dynamicView.innerHTML = `
+
+                <h3 style="
+                    font-size:15px;
+                    color:#333;
+                    margin:0 0 10px;
+                ">
+                    Material ki category chunein:
+                </h3>
+
+                <div class="select-grid">
+
+                    <div
+                        class="select-card"
+                        onclick="selectCategory('Class Wise')"
+                    >
+                        <h3>📚 Class-wise Notes</h3>
+                        <p>Class 1 se 12 tak ke Notes & Videos</p>
+                    </div>
+
+
+                    <div
+                        class="select-card"
+                        onclick="selectCategory('Competitive Exams')"
+                    >
+                        <h3>🎯 Competitive Exams</h3>
+                        <p>UPSC, SSC, Banking & Railway</p>
+                    </div>
+
+                </div>
+            `;
+        }
+
+
+        /* =====================================================
+           CLASS PAGE
+        ===================================================== */
+
+        function showClasses() {
+
+            pageTitle.innerText = "Class-wise Study Material";
+
+            let classHTML = "";
+
+            for (let i = 1; i <= 12; i++) {
+
+                classHTML += `
+
+                    <div
+                        class="select-card"
+                        onclick="selectSub('Class ${i}')"
+                    >
+                        <h3>Class ${i}</h3>
+                        <p>PDFs & Videos</p>
+                    </div>
+
+                `;
+
+            }
+
+
+            dynamicView.innerHTML = `
+
+                <h3 style="
+                    font-size:15px;
+                    color:#333;
+                    margin:0 0 10px;
+                ">
+                    Apni Class Chunein:
+                </h3>
+
+                <div class="select-grid">
+                    ${classHTML}
+                </div>
+
+            `;
+        }
+
+
+        /* =====================================================
+           COMPETITIVE EXAM PAGE
+        ===================================================== */
+
+        function showCompetitiveExams() {
+
+            pageTitle.innerText = "Competitive Exams";
+
+            dynamicView.innerHTML = `
+
+                <h3 style="
+                    font-size:15px;
+                    color:#333;
+                    margin:0 0 10px;
+                ">
+                    Exam Chunein:
+                </h3>
+
+                <div class="select-grid">
+
+                    <div
+                        class="select-card"
+                        onclick="selectSub('UPSC / SSC')"
+                    >
+                        <h3>UPSC / SSC</h3>
+                        <p>Civil Services & SSC Notes</p>
+                    </div>
+
+
+                    <div
+                        class="select-card"
+                        onclick="selectSub('Banking / Railway')"
+                    >
+                        <h3>Banking / Railway</h3>
+                        <p>IBPS, SBI, RRB Notes</p>
+                    </div>
+
+                </div>
+
+            `;
+        }
+
+
+        /* =====================================================
+           STUDY PORTAL
+        ===================================================== */
+
+        function showStudyPortal() {
+
+            const displayTitle = subClass || "Study Material";
+
+            pageTitle.innerText = displayTitle + " - Study Portal";
+
+
+            const adminPanel = userRole === "admin"
+                ? `
+
+                    <div class="admin-upload-box">
+
+                        <h3>
+                            ⚙️ Admin Upload Panel
+                        </h3>
+
+                        <div class="form-group">
+
+                            <label>
+                                Material Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="upload-title"
+                                class="form-input"
+                                placeholder="जैसे: Chapter 1 Notes"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Material Type
+                            </label>
+
+                            <select
+                                id="upload-filetype"
+                                class="form-select"
+                                onchange="updateUploadFields()"
+                            >
+
+                                <option value="pdf">
+                                    📄 PDF Notes
+                                </option>
+
+                                <option value="video">
+                                    🎥 Video Lecture
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                File Upload
+                            </label>
+
+                            <input
+                                type="file"
+                                id="upload-file"
+                                class="form-input"
+                                accept=".pdf,application/pdf"
+                            >
+
+                        </div>
+
+
+                        <div class="upload-note">
+
+                            File upload नहीं करना चाहते हैं तो नीचे
+                            External URL दे सकते हैं।
+                            <br><br>
+                            PDF के लिए PDF URL और Video के लिए
+                            YouTube/Video URL दिया जा सकता है।
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                External URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="upload-link"
+                                class="form-input"
+                                placeholder="https://example.com/file.pdf या YouTube URL"
+                            >
+
+                        </div>
+
+
+                        <button
+                            id="upload-btn"
+                            class="upload-btn"
+                            onclick="addNewContent()"
+                        >
+                            📤 Upload / Save Material
+                        </button>
+
+
+                        <div
+                            id="progress-box"
+                            class="progress-box"
+                        >
+
+                            <div
+                                id="progress-text"
+                                class="progress-text"
+                            >
+                                Uploading...
+                            </div>
+
+                            <div class="progress-bg">
+
+                                <div
+                                    id="progress-bar"
+                                    class="progress-bar"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `
+                : "";
+
+
+            dynamicView.innerHTML = `
+
+                ${adminPanel}
+
+
+                <div class="content-grid">
+
+                    <!-- PDF -->
+                    <div class="section-box">
+
+                        <h3>
+                            📄 PDF Notes & Materials
+                        </h3>
+
+                        <div id="pdf-list">
+
+                            <p class="empty-message">
+                                Loading PDFs...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VIDEO -->
+                    <div class="section-box">
+
+                        <h3>
+                            🎥 Video Lectures
+                        </h3>
+
+                        <div id="video-list">
+
+                            <p class="empty-message">
+                                Loading Videos...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            updateUploadFields();
+
+            loadStudyMaterial(displayTitle);
+
+        }
+
+
+        /* =====================================================
+           UPLOAD FIELD CONTROL
+        ===================================================== */
+
+        function updateUploadFields() {
+
+            const fileTypeElement =
+                document.getElementById("upload-filetype");
+
+            const fileElement =
+                document.getElementById("upload-file");
+
+            if (!fileTypeElement || !fileElement) {
+                return;
+            }
+
+
+            const fileType = fileTypeElement.value;
+
+
+            if (fileType === "pdf") {
+
+                fileElement.accept =
+                    ".pdf,application/pdf";
+
+            }
+
+            else {
+
+                fileElement.accept =
+                    "video/*";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SELECT CATEGORY
+        ===================================================== */
+
+        function selectCategory(catName) {
+
+            window.location.href =
+                "notes.html?cat=" +
+                encodeURIComponent(catName);
+
+        }
+
+
+        /* =====================================================
+           SELECT CLASS / EXAM
+        ===================================================== */
+
+        function selectSub(subName) {
+
+            window.location.href =
+                "notes.html?cat=" +
+                encodeURIComponent(category) +
+                "&sub=" +
+                encodeURIComponent(subName);
+
+        }
+
+
+        /* =====================================================
+           LOAD STUDY MATERIAL
+        ===================================================== */
+
+        function loadStudyMaterial(targetSub) {
+
+            const pdfList =
+                document.getElementById("pdf-list");
+
+            const videoList =
+                document.getElementById("video-list");
+
+
+            if (!pdfList || !videoList) {
+                return;
+            }
+
+
+            pdfList.innerHTML =
+                `<p class="empty-message">Loading PDFs...</p>`;
+
+            videoList.innerHTML =
+                `<p class="empty-message">Loading Videos...</p>`;
+
+
+            db.collection("studyMaterial")
+                .where("target", "==", targetSub)
+                .get()
+
+                .then((querySnapshot) => {
+
+                    pdfList.innerHTML = "";
+                    videoList.innerHTML = "";
+
+
+                    let hasPdf = false;
+                    let hasVideo = false;
+
+
+                    querySnapshot.forEach((doc) => {
+
+                        const item = doc.data();
+
+                        const docId = doc.id;
+
+
+                        if (item.fileType === "pdf") {
+
+                            hasPdf = true;
+
+                            pdfList.innerHTML +=
+                                createMaterialCard(
+                                    item,
+                                    docId,
+                                    targetSub
+                                );
+
+                        }
+
+                        else if (item.fileType === "video") {
+
+                            hasVideo = true;
+
+                            videoList.innerHTML +=
+                                createMaterialCard(
+                                    item,
+                                    docId,
+                                    targetSub
+                                );
+
+                        }
+
+                    });
+
+
+                    if (!hasPdf) {
+
+                        pdfList.innerHTML = `
+                            <p class="empty-message">
+                                📄 Koi PDF uplabdh nahi hai.
+                            </p>
+                        `;
+
+                    }
+
+
+                    if (!hasVideo) {
+
+                        videoList.innerHTML = `
+                            <p class="empty-message">
+                                🎥 Koi video uplabdh nahi hai.
+                            </p>
+                        `;
+
+                    }
+
+                })
+
+                .catch((error) => {
+
+                    console.error(
+                        "Material loading error:",
+                        error
+                    );
+
+
+                    pdfList.innerHTML = `
+                        <p class="error-message">
+                            PDF load nahi ho paaye।
+                        </p>
+                    `;
+
+                    videoList.innerHTML = `
+                        <p class="error-message">
+                            Video load nahi ho paaye।
+                        </p>
+                    `;
+
+                });
+
+        }
+
+
+        /* =====================================================
+           CREATE MATERIAL CARD
+        ===================================================== */
+
+        function createMaterialCard(item, docId, targetSub) {
+
+            const title =
+                escapeHTML(item.title || "Untitled Material");
+
+
+            const typeText =
+                item.fileType === "pdf"
+                    ? "PDF Notes"
+                    : "Video Lecture";
+
+
+            const buttonText =
+                item.fileType === "pdf"
+                    ? "View"
+                    : "Watch";
+
+
+            const link =
+                item.link || item.fileUrl || "";
+
+
+            let actionButton = "";
+
+
+            if (link) {
+
+                actionButton = `
+
+                    <a
+                        href="${escapeAttribute(link)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="view-btn"
+                    >
+                        ${buttonText}
+                    </a>
+
+                `;
+
+            }
+
+
+            const deleteButton =
+                userRole === "admin"
+                    ? `
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteContent('${docId}', '${escapeAttribute(targetSub)}')"
+                        >
+                            Delete
+                        </button>
+
+                    `
+                    : "";
+
+
+            return `
+
+                <div class="item-card">
+
+                    <div class="item-info">
+
+                        <h4>
+                            ${title}
+                        </h4>
+
+                        <p>
+                            ${typeText}
+                        </p>
+
+                    </div>
+
+
+                    <div class="action-btns">
+
+                        ${actionButton}
+
+                        ${deleteButton}
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+           ADD NEW CONTENT
+        ===================================================== */
+
+        async function addNewContent() {
+
+            if (userRole !== "admin") {
+
+                alert(
+                    "Sirf Admin material upload kar sakta hai."
+                );
+
+                return;
+
+            }
+
+
+            const titleElement =
+                document.getElementById("upload-title");
+
+            const fileTypeElement =
+                document.getElementById("upload-filetype");
+
+            const fileElement =
+                document.getElementById("upload-file");
+
+            const linkElement =
+                document.getElementById("upload-link");
+
+
+            const uploadButton =
+                document.getElementById("upload-btn");
+
+
+            const title =
+                titleElement.value.trim();
+
+            const fileType =
+                fileTypeElement.value;
+
+            const file =
+                fileElement.files[0];
+
+            const externalLink =
+                linkElement.value.trim();
+
+
+            /* -------------------------------
+               BASIC VALIDATION
+            -------------------------------- */
+
+            if (!title) {
+
+                alert(
+                    "Kripya Material Title bharein."
+                );
+
+                titleElement.focus();
+
+                return;
+
+            }
+
+
+            if (!file && !externalLink) {
+
+                alert(
+                    "Kripya File Upload karein ya External URL dein."
+                );
+
+                return;
+
+            }
+
+
+            /* -------------------------------
+               FILE TYPE VALIDATION
+            -------------------------------- */
+
+            if (file) {
+
+                if (fileType === "pdf") {
+
+                    const isPdf =
+                        file.type === "application/pdf" ||
+                        file.name.toLowerCase().endsWith(".pdf");
+
+
+                    if (!isPdf) {
+
+                        alert(
+                            "PDF section mein sirf PDF file select karein."
+                        );
+
+                        return;
+
+                    }
+
+                }
+
+
+                if (fileType === "video") {
+
+                    if (!file.type.startsWith("video/")) {
+
+                        alert(
+                            "Video section mein sirf video file select karein."
+                        );
+
+                        return;
+
+                    }
+
+                }
+
+            }
+
+
+            try {
+
+                uploadButton.disabled = true;
+
+                uploadButton.innerText =
+                    "⏳ Saving...";
+
+
+                let finalLink = externalLink;
+
+                let storagePath = "";
+
+                let fileName = "";
+
+
+                /* =================================================
+                   FIREBASE STORAGE FILE UPLOAD
+                ================================================= */
+
+                if (file) {
+
+                    fileName =
+                        Date.now() +
+                        "_" +
+                        cleanFileName(file.name);
+
+
+                    storagePath =
+                        "studyMaterial/" +
+                        fileType +
+                        "/" +
+                        subClass +
+                        "/" +
+                        fileName;
+
+
+                    const storageRef =
+                        storage.ref(storagePath);
+
+
+                    const uploadTask =
+                        storageRef.put(file);
+
+
+                    const progressBox =
+                        document.getElementById(
+                            "progress-box"
+                        );
+
+
+                    const progressBar =
+                        document.getElementById(
+                            "progress-bar"
+                        );
+
+
+                    const progressText =
+                        document.getElementById(
+                            "progress-text"
+                        );
+
+
+                    progressBox.style.display =
+                        "block";
+
+
+                    finalLink =
+                        await new Promise(
+                            (resolve, reject) => {
+
+                                uploadTask.on(
+                                    "state_changed",
+
+                                    (snapshot) => {
+
+                                        const progress =
+                                            (
+                                                snapshot.bytesTransferred /
+                                                snapshot.totalBytes
+                                            ) * 100;
+
+
+                                        progressBar.style.width =
+                                            progress + "%";
+
+
+                                        progressText.innerText =
+                                            "Uploading: " +
+                                            Math.round(progress) +
+                                            "%";
+
+                                    },
+
+                                    (error) => {
+
+                                        reject(error);
+
+                                    },
+
+                                    async () => {
+
+                                        try {
+
+                                            const downloadURL =
+                                                await uploadTask.snapshot
+                                                    .ref
+                                                    .getDownloadURL();
+
+
+                                            resolve(
+                                                downloadURL
+                                            );
+
+                                        }
+
+                                        catch (error) {
+
+                                            reject(error);
+
+                                        }
+
+                                    }
+                                );
+
+                            }
+                        );
+
+                }
+
+
+                /* =================================================
+                   FIRESTORE DATA
+                ================================================= */
+
+                await db.collection("studyMaterial").add({
+
+                    target: subClass,
+
+                    category: category,
+
+                    title: title,
+
+                    fileType: fileType,
+
+                    link: finalLink,
+
+                    externalLink:
+                        externalLink || "",
+
+                    fileUrl:
+                        file ? finalLink : "",
+
+                    storagePath:
+                        storagePath,
+
+                    fileName:
+                        fileName,
+
+                    source:
+                        file
+                            ? "firebase-storage"
+                            : "external-url",
+
+                    createdAt:
+                        firebase.firestore
+                            .FieldValue
+                            .serverTimestamp()
+
+                });
+
+
+                alert(
+                    "✅ Material successfully save ho gaya!"
+                );
+
+
+                /* -------------------------------
+                   FORM RESET
+                -------------------------------- */
+
+                titleElement.value = "";
+
+                fileElement.value = "";
+
+                linkElement.value = "";
+
+                document.getElementById(
+                    "progress-box"
+                ).style.display = "none";
+
+
+                document.getElementById(
+                    "progress-bar"
+                ).style.width = "0%";
+
+
+                uploadButton.disabled =
+                    false;
+
+                uploadButton.innerText =
+                    "📤 Upload / Save Material";
+
+
+                loadStudyMaterial(subClass);
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Upload error:",
+                    error
+                );
+
+
+                alert(
+                    "❌ Upload/Save Error:\n" +
+                    error.message
+                );
+
+
+                uploadButton.disabled =
+                    false;
+
+                uploadButton.innerText =
+                    "📤 Upload / Save Material";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           DELETE CONTENT
+        ===================================================== */
+
+        async function deleteContent(
+            docId,
+            targetSub
+        ) {
+
+            if (userRole !== "admin") {
+
+                alert(
+                    "Sirf Admin content delete kar sakta hai."
+                );
+
+                return;
+
+            }
+
+
+            const confirmation =
+                confirm(
+                    "Kya aap is material ko delete karna chahte hain?"
+                );
+
+
+            if (!confirmation) {
+                return;
+            }
+
+
+            try {
+
+                const docRef =
+                    db.collection(
+                        "studyMaterial"
+                    ).doc(docId);
+
+
+                const docSnapshot =
+                    await docRef.get();
+
+
+                if (!docSnapshot.exists) {
+
+                    alert(
+                        "Material nahi mila."
+                    );
+
+                    return;
+
+                }
+
+
+                const item =
+                    docSnapshot.data();
+
+
+                /*
+                  Agar file Firebase Storage mein upload
+                  hui thi to pehle Storage file delete karenge।
+                */
+
+                if (item.storagePath) {
+
+                    try {
+
+                        await storage
+                            .ref(item.storagePath)
+                            .delete();
+
+                    }
+
+                    catch (storageError) {
+
+                        console.warn(
+                            "Storage file delete warning:",
+                            storageError
+                        );
+
+                    }
+
+                }
+
+
+                await docRef.delete();
+
+
+                alert(
+                    "✅ Material delete ho gaya."
+                );
+
+
+                loadStudyMaterial(
+                    targetSub
+                );
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "Delete error:",
+                    error
+                );
+
+
+                alert(
+                    "Delete Error: " +
+                    error.message
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CLEAN FILE NAME
+        ===================================================== */
+
+        function cleanFileName(name) {
+
+            return name
+                .replace(/[^a-zA-Z0-9._-]/g, "_");
+
+        }
+
+
+        /* =====================================================
+           HTML SECURITY HELPERS
+        ===================================================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        function escapeAttribute(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =====================================================
+           BACK BUTTON
+        ===================================================== */
+
+        function goBack() {
+
+            if (subClass) {
+
+                window.location.href =
+                    "notes.html?cat=" +
+                    encodeURIComponent(category);
+
+            }
+
+            else if (category) {
+
+                window.location.href =
+                    "notes.html";
+
+            }
+
+            else {
+
+                window.location.href =
+                    "home.html";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

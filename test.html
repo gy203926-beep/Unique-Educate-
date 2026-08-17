@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Mock Tests - Learn with Unique Educate
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+
+    <style>
+
+        body {
+            display: block;
+            background: #f4f6f9;
+            padding-bottom: 80px;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .select-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .select-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .select-card:hover {
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+        }
+
+        .select-card h3 {
+            font-size: 15px;
+            color: #1e3c72;
+            margin: 0 0 6px;
+        }
+
+        .select-card p {
+            font-size: 11px;
+            color: #666;
+            margin: 0;
+        }
+
+        .admin-upload-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-left: 4px solid #d9534f;
+        }
+
+        .admin-upload-box h3 {
+            font-size: 14px;
+            color: #d9534f;
+            margin: 0 0 12px;
+        }
+
+        .input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px;
+            margin-bottom: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .publish-btn {
+            width: 100%;
+            background: #d9534f;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .test-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .test-info {
+            flex: 1;
+        }
+
+        .test-info h4 {
+            font-size: 14px;
+            color: #333;
+            margin: 0 0 5px;
+        }
+
+        .test-info p {
+            font-size: 11px;
+            color: #666;
+            margin: 0;
+        }
+
+        .test-btn-group {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .test-btn-group button {
+            padding: 7px 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .start-btn {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .loading {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        .empty {
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .question-box {
+            background: #fff;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .question-number {
+            color: #1e3c72;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: block;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        .option:hover {
+            border-color: #1e3c72;
+        }
+
+        .option input {
+            margin-right: 8px;
+        }
+
+        .next-btn,
+        .submit-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .next-btn {
+            background: #1e3c72;
+        }
+
+        .submit-btn {
+            background: #28a745;
+        }
+
+        .result-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .result-score {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1e3c72;
+            margin: 10px 0;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            min-width: 55px;
+        }
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 600px) {
+
+            .select-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .test-card {
+                align-items: flex-start;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .select-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-card {
+                flex-direction: column;
+            }
+
+            .test-btn-group {
+                width: 100%;
+            }
+
+            .test-btn-group button {
+                flex: 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <button
+            class="back-btn"
+            onclick="goBack()"
+        >
+            ←
+        </button>
+
+        <h1 id="page-title">
+            Mock Tests
+        </h1>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div
+        class="container"
+        id="main-container"
+    >
+
+        <div id="dynamic-test-view"></div>
+
+    </div>
+
+
+    <!-- BOTTOM NAV -->
+
+    <div class="bottom-nav">
+
+        <a
+            href="home.html"
+            class="nav-item"
+        >
+            <span>🏠</span>
+            Home
+        </a>
+
+        <a
+            href="notes.html"
+            class="nav-item"
+        >
+            <span>📚</span>
+            Notes
+        </a>
+
+        <a
+            href="test.html"
+            class="nav-item active"
+        >
+            <span>📝</span>
+            Test
+        </a>
+
+        <a
+            href="profile.html"
+            class="nav-item"
+        >
+            <span>👤</span>
+            Profile
+        </a>
+
+    </div>
+
+
+<script>
+
+
+/* =========================================================
+   FIREBASE
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+
+    authDomain:
+        "learn-with-unique-educate.firebaseapp.com",
+
+    projectId:
+        "learn-with-unique-educate",
+
+    storageBucket:
+        "learn-with-unique-educate.firebasestorage.app",
+
+    messagingSenderId:
+        "64004571178",
+
+    appId:
+        "1:64004571178:web:8b528a06ec0084aa458353",
+
+    measurementId:
+        "G-WXEGX4Y38V"
+
+};
+
+
+if (!firebase.apps.length) {
+
+    firebase.initializeApp(
+        firebaseConfig
+    );
+
+}
+
+
+const db =
+    firebase.firestore();
+
+const auth =
+    firebase.auth();
+
+
+/* =========================================================
+   URL PARAMETERS
+========================================================= */
+
+const urlParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const category =
+    urlParams.get("cat");
+
+
+const subClass =
+    urlParams.get("sub");
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const pageTitle =
+    document.getElementById(
+        "page-title"
+    );
+
+
+const dynamicView =
+    document.getElementById(
+        "dynamic-test-view"
+    );
+
+
+const userRole =
+    localStorage.getItem(
+        "userRole"
+    );
+
+
+/* =========================================================
+   PAGE START
+========================================================= */
+
+window.addEventListener(
+    "load",
+    function () {
+
+        renderPage();
+
+    }
+);
+
+
+/* =========================================================
+   RENDER PAGE
+========================================================= */
+
+function renderPage() {
+
+
+    if (!category) {
+
+        showCategories();
+
+        return;
+
+    }
+
+
+    if (
+        category === "Class Wise" &&
+        !subClass
+    ) {
+
+        showClasses();
+
+        return;
+
+    }
+
+
+    const displayTitle =
+        subClass
+            ? decodeURIComponent(
+                subClass
+            )
+            : decodeURIComponent(
+                category
+            );
+
+
+    showTests(
+        displayTitle
+    );
+
+}
+
+
+/* =========================================================
+   TEST CATEGORIES
+========================================================= */
+
+function showCategories() {
+
+    pageTitle.innerText =
+        "Mock Test Categories";
+
+
+    dynamicView.innerHTML = `
+
+        <h3
+            style="
+                font-size:15px;
+                color:#333;
+                margin-bottom:10px;
+            "
+        >
+            Test की category चुनें
+        </h3>
+
+
+        <div class="select-grid">
+
+
+            <div
+                class="select-card"
+                onclick="selectCategory('Class Wise')"
+            >
+
+                <h3>
+                    📚 Class-wise Test
+                </h3>
+
+                <p>
+                    Class 1 से 12 तक
+                </p>
+
+            </div>
+
+
+            <div
+                class="select-card"
+                onclick="selectCategory('Math')"
+            >
+
+                <h3>
+                    ➗ Mathematics
+                </h3>
+
+                <p>
+                    Practice Questions
+                </p>
+
+            </div>
+
+
+            <div
+                class="select-card"
+                onclick="selectCategory('Reasoning')"
+            >
+
+                <h3>
+                    🧠 Reasoning
+                </h3>
+
+                <p>
+                    Logical & Analytical
+                </p>
+
+            </div>
+
+
+            <div
+                class="select-card"
+                onclick="selectCategory('Full Mock')"
+            >
+
+                <h3>
+                    📝 Full Mock Test
+                </h3>
+
+                <p>
+                    Complete Exam Pattern
+                </p>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   CLASS SELECTION
+========================================================= */
+
+function showClasses() {
+
+    pageTitle.innerText =
+        "Class-wise Tests";
+
+
+    let cards = "";
+
+
+    for (
+        let i = 1;
+        i <= 12;
+        i++
+    ) {
+
+        cards += `
+
+            <div
+                class="select-card"
+                onclick="selectSubClass('Class ${i}')"
+            >
+
+                <h3>
+                    Class ${i}
+                </h3>
+
+                <p>
+                    Tests & Quizzes
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    dynamicView.innerHTML = `
+
+        <h3
+            style="
+                font-size:15px;
+                color:#333;
+                margin-bottom:10px;
+            "
+        >
+            अपनी Class चुनें
+        </h3>
+
+
+        <div class="select-grid">
+
+            ${cards}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SHOW TESTS
+========================================================= */
+
+function showTests(
+    targetTitle
+) {
+
+    pageTitle.innerText =
+        targetTitle +
+        " - Mock Tests";
+
+
+    dynamicView.innerHTML = `
+
+        ${
+            userRole === "admin"
+            ?
+
+            `
+
+            <div class="admin-upload-box">
+
+                <h3>
+                    ⚙️ Admin Panel:
+                    नया Test बनाएं
+                </h3>
+
+
+                <input
+                    class="input"
+                    type="text"
+                    id="test-title"
+                    placeholder="Test Name"
+                >
+
+
+                <input
+                    class="input"
+                    type="number"
+                    id="test-qcount"
+                    placeholder="Total Questions"
+                >
+
+
+                <input
+                    class="input"
+                    type="number"
+                    id="test-time"
+                    placeholder="Time Duration (Minutes)"
+                >
+
+
+                <button
+                    class="publish-btn"
+                    onclick="addNewTest()"
+                >
+                    Test Publish करें
+                </button>
+
+            </div>
+
+            `
+
+            :
+
+            ""
+
+        }
+
+
+        <h3
+            style="
+                font-size:15px;
+                color:#333;
+                margin-bottom:10px;
+            "
+        >
+            Available Tests
+        </h3>
+
+
+        <div id="test-list">
+
+            <div class="loading">
+                Tests loading...
+            </div>
+
+        </div>
+
+    `;
+
+
+    loadTests(
+        targetTitle
+    );
+
+}
+
+
+/* =========================================================
+   LOAD TESTS
+========================================================= */
+
+function loadTests(
+    targetTitle
+) {
+
+    const testList =
+        document.getElementById(
+            "test-list"
+        );
+
+
+    db.collection(
+        "tests"
+    )
+    .where(
+        "target",
+        "==",
+        targetTitle
+    )
+    .onSnapshot(
+
+        function (snapshot) {
+
+            testList.innerHTML = "";
+
+
+            if (
+                snapshot.empty
+            ) {
+
+                testList.innerHTML = `
+
+                    <div class="empty">
+                        अभी कोई Mock Test उपलब्ध नहीं है।
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            snapshot.forEach(
+                function (doc) {
+
+                    const test =
+                        doc.data();
+
+
+                    const title =
+                        test.title ||
+                        "Mock Test";
+
+
+                    const qcount =
+                        Number(
+                            test.qcount || 0
+                        );
+
+
+                    const time =
+                        Number(
+                            test.time || 0
+                        );
+
+
+                    const questionCount =
+                        Array.isArray(
+                            test.questions
+                        )
+                            ? test.questions.length
+                            : qcount;
+
+
+                    testList.innerHTML += `
+
+                        <div class="test-card">
+
+                            <div class="test-info">
+
+                                <h4>
+                                    ${escapeHTML(title)}
+                                </h4>
+
+                                <p>
+                                    ${questionCount}
+                                    Questions
+                                    •
+                                    ${time}
+                                    Minutes
+                                </p>
+
+                            </div>
+
+
+                            <div class="test-btn-group">
+
+                                <button
+                                    class="start-btn"
+                                    onclick="startTest('${doc.id}')"
+                                >
+                                    Start
+                                </button>
+
+
+                                ${
+                                    userRole === "admin"
+                                    ?
+
+                                    `
+
+                                    <button
+                                        class="delete-btn"
+                                        onclick="deleteTest('${doc.id}')"
+                                    >
+                                        Delete
+                                    </button>
+
+                                    `
+
+                                    :
+
+                                    ""
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+        },
+
+
+        function (error) {
+
+            console.error(
+                error
+            );
+
+
+            testList.innerHTML = `
+
+                <div class="empty">
+                    Test load नहीं हो पाया।
+                    <br>
+                    ${escapeHTML(error.message)}
+                </div>
+
+            `;
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   ADD TEST
+========================================================= */
+
+async function addNewTest() {
+
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin test create kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    const title =
+        document.getElementById(
+            "test-title"
+        ).value.trim();
+
+
+    const qcount =
+        Number(
+            document.getElementById(
+                "test-qcount"
+            ).value
+        );
+
+
+    const time =
+        Number(
+            document.getElementById(
+                "test-time"
+            ).value
+        );
+
+
+    const targetTitle =
+        subClass
+            ? decodeURIComponent(
+                subClass
+            )
+            : decodeURIComponent(
+                category
+            );
+
+
+    if (
+        !title ||
+        !qcount ||
+        !time
+    ) {
+
+        alert(
+            "कृपया सभी fields भरें।"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        await db
+            .collection(
+                "tests"
+            )
+            .add({
+
+                target:
+                    targetTitle,
+
+                title:
+                    title,
+
+                qcount:
+                    qcount,
+
+                time:
+                    time,
+
+                questions:
+                    [],
+
+                createdAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp()
+
+            });
+
+
+        alert(
+            "✅ Mock Test create हो गया।"
+        );
+
+
+        document.getElementById(
+            "test-title"
+        ).value = "";
+
+
+        document.getElementById(
+            "test-qcount"
+        ).value = "";
+
+
+        document.getElementById(
+            "test-time"
+        ).value = "";
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   START TEST
+========================================================= */
+
+async function startTest(
+    testId
+) {
+
+    try {
+
+        const doc =
+            await db
+                .collection(
+                    "tests"
+                )
+                .doc(testId)
+                .get();
+
+
+        if (
+            !doc.exists
+        ) {
+
+            alert(
+                "Test उपलब्ध नहीं है।"
+            );
+
+            return;
+
+        }
+
+
+        const test =
+            doc.data();
+
+
+        const questions =
+            Array.isArray(
+                test.questions
+            )
+                ? test.questions
+                : [];
+
+
+        if (
+            questions.length === 0
+        ) {
+
+            alert(
+                "इस Test में अभी Questions नहीं जोड़े गए हैं।"
+            );
+
+            return;
+
+        }
+
+
+        runTest(
+            testId,
+            test,
+            questions
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Test open error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RUN TEST
+========================================================= */
+
+function runTest(
+    testId,
+    test,
+    questions
+) {
+
+    let currentIndex = 0;
+
+    let answers = {};
+
+
+    pageTitle.innerText =
+        test.title ||
+        "Mock Test";
+
+
+    function renderQuestion() {
+
+        const question =
+            questions[
+                currentIndex
+            ];
+
+
+        if (!question) {
+            return;
+        }
+
+
+        const options =
+            Array.isArray(
+                question.options
+            )
+                ? question.options
+                : [];
+
+
+        let optionsHTML = "";
+
+
+        options.forEach(
+            function (
+                option,
+                index
+            ) {
+
+                const checked =
+                    answers[currentIndex] ===
+                    index
+                        ? "checked"
+                        : "";
+
+
+                optionsHTML += `
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="answer"
+                            value="${index}"
+                            ${checked}
+                        >
+
+                        ${escapeHTML(
+                            option
+                        )}
+
+                    </label>
+
+                `;
+
+            }
+        );
+
+
+        dynamicView.innerHTML = `
+
+            <div class="question-box">
+
+                <div class="question-number">
+
+                    Question
+                    ${currentIndex + 1}
+                    /
+                    ${questions.length}
+
+                </div>
+
+
+                <div class="question-text">
+
+                    ${escapeHTML(
+                        question.question ||
+                        ""
+                    )}
+
+                </div>
+
+
+                ${optionsHTML}
+
+
+                ${
+                    currentIndex <
+                    questions.length - 1
+
+                    ?
+
+                    `
+
+                    <button
+                        class="next-btn"
+                        onclick="window.saveAndNext()"
+                    >
+                        Next
+                    </button>
+
+                    `
+
+                    :
+
+                    `
+
+                    <button
+                        class="submit-btn"
+                        onclick="window.saveAndSubmit()"
+                    >
+                        Submit Test
+                    </button>
+
+                    `
+
+                }
+
+            </div>
+
+        `;
+
+    }
+
+
+    window.saveAndNext =
+        function () {
+
+            saveAnswer();
+
+
+            if (
+                currentIndex <
+                questions.length - 1
+            ) {
+
+                currentIndex++;
+
+                renderQuestion();
+
+            }
+
+        };
+
+
+    window.saveAndSubmit =
+        function () {
+
+            saveAnswer();
+
+            showResult();
+
+        };
+
+
+    function saveAnswer() {
+
+        const selected =
+            document.querySelector(
+                'input[name="answer"]:checked'
+            );
+
+
+        if (selected) {
+
+            answers[
+                currentIndex
+            ] =
+                Number(
+                    selected.value
+                );
+
+        }
+
+    }
+
+
+    function showResult() {
+
+        let score = 0;
+
+
+        questions.forEach(
+            function (
+                question,
+                index
+            ) {
+
+                if (
+                    answers[index] !==
+                    undefined &&
+                    Number(
+                        question.correctAnswer
+                    ) ===
+                    answers[index]
+                ) {
+
+                    score++;
+
+                }
+
+            }
+        );
+
+
+        const percentage =
+            questions.length > 0
+
+                ?
+
+                Math.round(
+                    (
+                        score /
+                        questions.length
+                    ) *
+                    100
+                )
+
+                :
+
+                0;
+
+
+        dynamicView.innerHTML = `
+
+            <div class="result-box">
+
+                <h2>
+                    🎉 Test Complete
+                </h2>
+
+
+                <div class="result-score">
+                    ${score} / ${questions.length}
+                </div>
+
+
+                <p>
+                    आपका Score:
+                    <strong>
+                        ${percentage}%
+                    </strong>
+                </p>
+
+
+                <button
+                    class="next-btn"
+                    onclick="location.reload()"
+                >
+                    वापस जाएँ
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+
+    renderQuestion();
+
+}
+
+
+/* =========================================================
+   DELETE TEST
+========================================================= */
+
+async function deleteTest(
+    docId
+) {
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin test delete kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !confirm(
+            "क्या आप इस Test को delete करना चाहते हैं?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        await db
+            .collection(
+                "tests"
+            )
+            .doc(docId)
+            .delete();
+
+
+        alert(
+            "✅ Test delete हो गया।"
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Delete Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CATEGORY NAVIGATION
+========================================================= */
+
+function selectCategory(
+    catName
+) {
+
+    window.location.href =
+        "test.html?cat=" +
+        encodeURIComponent(
+            catName
+        );
+
+}
+
+
+/* =========================================================
+   CLASS NAVIGATION
+========================================================= */
+
+function selectSubClass(
+    className
+) {
+
+    window.location.href =
+        "test.html?cat=" +
+        encodeURIComponent(
+            "Class Wise"
+        ) +
+        "&sub=" +
+        encodeURIComponent(
+            className
+        );
+
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+function goBack() {
+
+
+    if (subClass) {
+
+        window.location.href =
+            "test.html?cat=" +
+            encodeURIComponent(
+                "Class Wise"
+            );
+
+        return;
+
+    }
+
+
+    if (category) {
+
+        window.location.href =
+            "test.html";
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "home.html";
+
+}
+
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+</script>
+
+</body>
+
+</html>

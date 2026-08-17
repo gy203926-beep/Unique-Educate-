@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Choose Class - Learn with Unique Educate
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        body {
+            background: #f4f6f9;
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .class-header {
+            background: #1e3c72;
+            color: white;
+            padding: 18px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,.15);
+        }
+
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 15px;
+            padding: 0;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+
+        .class-title {
+            margin: 0;
+            font-size: 22px;
+        }
+
+
+        .class-subtitle {
+            margin: 5px 0 0;
+            font-size: 12px;
+            opacity: .85;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================== */
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 15px;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 18px 0 10px;
+            color: #333;
+        }
+
+
+        /* =========================
+           GRID
+        ========================== */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+
+        /* =========================
+           CLASS CARD
+        ========================== */
+
+        .class-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 7px rgba(0,0,0,.07);
+            border: 2px solid transparent;
+            transition: .2s;
+        }
+
+
+        .class-card:hover {
+            transform: translateY(-2px);
+            border-color: #1e3c72;
+        }
+
+
+        .class-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+
+        .class-card h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+            color: #1e3c72;
+        }
+
+
+        .class-card p {
+            margin: 0;
+            font-size: 11px;
+            color: #777;
+        }
+
+
+        /* =========================
+           BOTTOM NAV
+        ========================== */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,.1);
+            z-index: 1000;
+        }
+
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            min-width: 55px;
+        }
+
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width:380px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="class-header">
+
+        <button
+            class="back-btn"
+            onclick="goBack()"
+        >
+            ← Back
+        </button>
+
+
+        <h1
+            id="page-title"
+            class="class-title"
+        >
+            Choose Class
+        </h1>
+
+
+        <p class="class-subtitle">
+            अपनी Class चुनें
+        </p>
+
+    </header>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="container">
+
+        <div class="section-title">
+            📚 Available Classes
+        </div>
+
+
+        <div
+            id="class-grid"
+            class="grid"
+        ></div>
+
+    </main>
+
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
+    <div class="bottom-nav">
+
+
+        <a
+            href="home.html"
+            class="nav-item"
+        >
+
+            <span>
+                🏠
+            </span>
+
+            Home
+
+        </a>
+
+
+        <a
+            href="notes.html"
+            class="nav-item"
+        >
+
+            <span>
+                📚
+            </span>
+
+            Notes
+
+        </a>
+
+
+        <a
+            href="test.html"
+            class="nav-item"
+        >
+
+            <span>
+                📝
+            </span>
+
+            Test
+
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-item"
+        >
+
+            <span>
+                👤
+            </span>
+
+            Profile
+
+        </a>
+
+
+    </div>
+
+
+
+<script>
+
+
+/* =========================================================
+   GET GROUP FROM URL
+========================================================= */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const group =
+    params.get("group");
+
+
+/* =========================================================
+   CLASS GROUPS
+========================================================= */
+
+const classGroups = {
+
+    "1-5": [
+        "Class 1",
+        "Class 2",
+        "Class 3",
+        "Class 4",
+        "Class 5"
+    ],
+
+    "6-8": [
+        "Class 6",
+        "Class 7",
+        "Class 8"
+    ],
+
+    "9-10": [
+        "Class 9",
+        "Class 10"
+    ],
+
+    "11-12": [
+        "Class 11",
+        "Class 12"
+    ]
+
+};
+
+
+/* =========================================================
+   GET SELECTED CLASSES
+========================================================= */
+
+const selectedClasses =
+    classGroups[group];
+
+
+/* =========================================================
+   CHECK GROUP
+========================================================= */
+
+if (
+    !selectedClasses
+) {
+
+    window.location.replace(
+        "home.html"
+    );
+
+}
+
+
+/* =========================================================
+   DISPLAY GROUP TITLE
+========================================================= */
+
+const pageTitle =
+    document.getElementById(
+        "page-title"
+    );
+
+
+if (
+    group === "1-5"
+) {
+
+    pageTitle.textContent =
+        "Class 1–5";
+
+}
+
+else if (
+    group === "6-8"
+) {
+
+    pageTitle.textContent =
+        "Class 6–8";
+
+}
+
+else if (
+    group === "9-10"
+) {
+
+    pageTitle.textContent =
+        "Class 9–10";
+
+}
+
+else if (
+    group === "11-12"
+) {
+
+    pageTitle.textContent =
+        "Class 11–12";
+
+}
+
+
+/* =========================================================
+   RENDER CLASSES
+========================================================= */
+
+const grid =
+    document.getElementById(
+        "class-grid"
+    );
+
+
+selectedClasses.forEach(
+    function (className) {
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+
+        card.className =
+            "class-card";
+
+
+        card.innerHTML = `
+
+            <div class="class-icon">
+                📖
+            </div>
+
+            <h3>
+                ${className}
+            </h3>
+
+            <p>
+                Study Material
+            </p>
+
+        `;
+
+
+        card.onclick =
+            function () {
+
+                openClass(
+                    className
+                );
+
+            };
+
+
+        grid.appendChild(
+            card
+        );
+
+    }
+);
+
+
+/* =========================================================
+   OPEN SELECTED CLASS
+========================================================= */
+
+function openClass(
+    className
+) {
+
+    localStorage.setItem(
+        "selectedClass",
+        className
+    );
+
+
+    window.location.href =
+        "classes.html?type=class&val=" +
+        encodeURIComponent(
+            className
+        );
+
+}
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+function goBack() {
+
+    window.location.href =
+        "home.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

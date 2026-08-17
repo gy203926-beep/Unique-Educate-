@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Profile - Learn with Unique Educate
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <!-- Firebase -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+
+    <style>
+
+        body {
+            display: block;
+            background: #f4f6f9;
+            padding-bottom: 80px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        .header {
+            background: #1e3c72;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+
+        .container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+
+        .profile-card {
+            background: #fff;
+            padding: 25px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+
+        .profile-avatar {
+            width: 76px;
+            height: 76px;
+            background: #1e3c72;
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+        }
+
+
+        .profile-card h2 {
+            font-size: 19px;
+            color: #333;
+            margin: 0 0 5px;
+            word-break: break-word;
+        }
+
+
+        .profile-card p {
+            font-size: 13px;
+            color: #666;
+            margin: 0 0 15px;
+        }
+
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+
+        .badge-admin {
+            background: #d9534f;
+            color: #fff;
+        }
+
+
+        .badge-student {
+            background: #28a745;
+            color: #fff;
+        }
+
+
+        .menu-section {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+
+        .menu-item {
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 14px;
+            color: #333;
+        }
+
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .menu-item span {
+            color: #777;
+            text-align: right;
+            word-break: break-word;
+        }
+
+
+        .section-title {
+            padding: 13px 18px;
+            background: #f8f9fa;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e3c72;
+            text-transform: uppercase;
+        }
+
+
+        .action-btn {
+            width: 100%;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+
+        .logout-btn {
+            background: #dc3545;
+            color: #fff;
+        }
+
+
+        .delete-btn {
+            background: #fff;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+
+        .action-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+
+        .status-message {
+            text-align: center;
+            min-height: 18px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <button
+            class="back-btn"
+            onclick="window.location.href='home.html'"
+        >
+            ←
+        </button>
+
+        <h1>
+            User Profile
+        </h1>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- Profile Card -->
+
+        <div class="profile-card">
+
+            <div
+                class="profile-avatar"
+                id="user-initial"
+            >
+                U
+            </div>
+
+
+            <h2 id="user-name">
+                Loading...
+            </h2>
+
+
+            <p id="user-email">
+                Loading...
+            </p>
+
+
+            <div id="role-container"></div>
+
+        </div>
+
+
+        <!-- Account Information -->
+
+        <div class="menu-section">
+
+            <div class="section-title">
+                Account Information
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Name
+                </strong>
+
+                <span id="info-name">
+                    Loading...
+                </span>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Email
+                </strong>
+
+                <span id="info-email">
+                    Loading...
+                </span>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Mobile
+                </strong>
+
+                <span id="info-phone">
+                    Not Available
+                </span>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Account Type
+                </strong>
+
+                <span id="info-role">
+                    Student
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- App Information -->
+
+        <div class="menu-section">
+
+            <div class="section-title">
+                App Information
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    App Version
+                </strong>
+
+                <span>
+                    v1.0.0
+                </span>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Platform
+                </strong>
+
+                <span>
+                    Web / PWA
+                </span>
+
+            </div>
+
+
+            <div class="menu-item">
+
+                <strong>
+                    Support
+                </strong>
+
+                <span>
+                    Learn with Unique Educate
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Status -->
+
+        <div
+            id="status-message"
+            class="status-message"
+        ></div>
+
+
+        <!-- Actions -->
+
+        <button
+            id="logout-btn"
+            class="action-btn logout-btn"
+            onclick="logoutUser()"
+        >
+            Logout
+        </button>
+
+
+        <button
+            id="delete-btn"
+            class="action-btn delete-btn"
+            onclick="deleteAccount()"
+        >
+            Delete My Account
+        </button>
+
+
+    </div>
+
+
+    <!-- Bottom Navigation -->
+
+    <div class="bottom-nav">
+
+        <a
+            href="home.html"
+            class="nav-item"
+        >
+            <span>🏠</span>
+            Home
+        </a>
+
+
+        <a
+            href="notes.html"
+            class="nav-item"
+        >
+            <span>📚</span>
+            Notes
+        </a>
+
+
+        <a
+            href="test.html"
+            class="nav-item"
+        >
+            <span>📝</span>
+            Test
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-item active"
+        >
+            <span>👤</span>
+            Profile
+        </a>
+
+    </div>
+
+
+<script>
+
+
+/* =========================================================
+   FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+
+    authDomain:
+        "learn-with-unique-educate.firebaseapp.com",
+
+    projectId:
+        "learn-with-unique-educate",
+
+    storageBucket:
+        "learn-with-unique-educate.firebasestorage.app",
+
+    messagingSenderId:
+        "64004571178",
+
+    appId:
+        "1:64004571178:web:8b528a06ec0084aa458353",
+
+    measurementId:
+        "G-WXEGX4Y38V"
+
+};
+
+
+/* =========================================================
+   FIREBASE INITIALIZE
+========================================================= */
+
+if (
+    !firebase.apps.length
+) {
+
+    firebase.initializeApp(
+        firebaseConfig
+    );
+
+}
+
+
+const auth =
+    firebase.auth();
+
+
+const db =
+    firebase.firestore();
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function showStatus(
+    message,
+    success = false
+) {
+
+    const box =
+        document.getElementById(
+            "status-message"
+        );
+
+
+    box.innerText =
+        message;
+
+
+    box.style.color =
+        success
+            ? "#198754"
+            : "#dc3545";
+
+}
+
+
+/* =========================================================
+   LOAD PROFILE
+========================================================= */
+
+auth.onAuthStateChanged(
+    async function(user) {
+
+        if (
+            !user
+        ) {
+
+            window.location.href =
+                "index.html";
+
+            return;
+
+        }
+
+
+        await loadProfile(
+            user
+        );
+
+    }
+);
+
+
+/* =========================================================
+   PROFILE DATA
+========================================================= */
+
+async function loadProfile(
+    user
+) {
+
+
+    let name =
+        user.displayName ||
+        "Student";
+
+
+    let email =
+        user.email ||
+        "Not Available";
+
+
+    let phone =
+        user.phoneNumber ||
+        "Not Available";
+
+
+    let role =
+        "student";
+
+
+    try {
+
+        const doc =
+            await db
+                .collection(
+                    "users"
+                )
+                .doc(
+                    user.uid
+                )
+                .get();
+
+
+        if (
+            doc.exists
+        ) {
+
+            const data =
+                doc.data();
+
+
+            if (
+                data.name
+            ) {
+
+                name =
+                    data.name;
+
+            }
+
+
+            if (
+                data.email
+            ) {
+
+                email =
+                    data.email;
+
+            }
+
+
+            if (
+                data.phone
+            ) {
+
+                phone =
+                    data.phone;
+
+            }
+
+
+            if (
+                data.role
+            ) {
+
+                role =
+                    data.role;
+
+            }
+
+        }
+
+    }
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            "Profile load error:",
+            error
+        );
+
+    }
+
+
+    /*
+       Name
+    */
+
+    document.getElementById(
+        "user-name"
+    ).innerText =
+        name;
+
+
+    document.getElementById(
+        "info-name"
+    ).innerText =
+        name;
+
+
+    /*
+       Email
+    */
+
+    document.getElementById(
+        "user-email"
+    ).innerText =
+        email;
+
+
+    document.getElementById(
+        "info-email"
+    ).innerText =
+        email;
+
+
+    /*
+       Mobile
+    */
+
+    document.getElementById(
+        "info-phone"
+    ).innerText =
+        phone;
+
+
+    /*
+       Avatar
+    */
+
+    const avatarText =
+        name
+            .trim()
+            .charAt(0)
+            .toUpperCase();
+
+
+    document.getElementById(
+        "user-initial"
+    ).innerText =
+        avatarText ||
+        "U";
+
+
+    /*
+       Role
+    */
+
+    const roleContainer =
+        document.getElementById(
+            "role-container"
+        );
+
+
+    const roleInfo =
+        document.getElementById(
+            "info-role"
+        );
+
+
+    if (
+        role === "admin"
+    ) {
+
+        roleContainer.innerHTML =
+            `
+            <span class="role-badge badge-admin">
+                Administrator
+            </span>
+            `;
+
+
+        roleInfo.innerText =
+            "Administrator";
+
+    }
+
+    else {
+
+        roleContainer.innerHTML =
+            `
+            <span class="role-badge badge-student">
+                Student Account
+            </span>
+            `;
+
+
+        roleInfo.innerText =
+            "Student";
+
+    }
+
+
+    /*
+       Local session update
+    */
+
+    localStorage.setItem(
+        "userName",
+        name
+    );
+
+
+    localStorage.setItem(
+        "userEmail",
+        email
+    );
+
+
+    localStorage.setItem(
+        "userRole",
+        role
+    );
+
+
+    localStorage.setItem(
+        "userUid",
+        user.uid
+    );
+
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+async function logoutUser()
+{
+
+    const confirmLogout =
+        confirm(
+            "क्या आप सच में Logout करना चाहते हैं?"
+        );
+
+
+    if (
+        !confirmLogout
+    ) {
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "logout-btn"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        "Logout हो रहा है...";
+
+
+    try {
+
+        await auth.signOut();
+
+
+        localStorage.removeItem(
+            "userName"
+        );
+
+
+        localStorage.removeItem(
+            "userEmail"
+        );
+
+
+        localStorage.removeItem(
+            "userRole"
+        );
+
+
+        localStorage.removeItem(
+            "userUid"
+        );
+
+
+        window.location.href =
+            "index.html";
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showStatus(
+            "Logout नहीं हो पाया। दोबारा कोशिश करें।"
+        );
+
+
+        button.disabled =
+            false;
+
+
+        button.innerText =
+            "Logout";
+
+    }
+
+}
+
+
+/* =========================================================
+   DELETE ACCOUNT
+========================================================= */
+
+async function deleteAccount()
+{
+
+    const user =
+        auth.currentUser;
+
+
+    if (
+        !user
+    ) {
+
+        window.location.href =
+            "index.html";
+
+        return;
+
+    }
+
+
+    const firstConfirm =
+        confirm(
+            "क्या आप अपना account हमेशा के लिए delete करना चाहते हैं?"
+        );
+
+
+    if (
+        !firstConfirm
+    ) {
+
+        return;
+
+    }
+
+
+    const secondConfirm =
+        confirm(
+            "सावधान: Account delete होने के बाद इसे वापस लाना आसान नहीं होगा। क्या आप जारी रखना चाहते हैं?"
+        );
+
+
+    if (
+        !secondConfirm
+    ) {
+
+        return;
+
+    }
+
+
+    const button =
+        document.getElementById(
+            "delete-btn"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        "Account delete हो रहा है...";
+
+
+    try {
+
+        /*
+           Firestore user document delete
+        */
+
+        await db
+            .collection(
+                "users"
+            )
+            .doc(
+                user.uid
+            )
+            .delete();
+
+
+        /*
+           Firebase Authentication account delete
+        */
+
+        await user.delete();
+
+
+        /*
+           Local session clear
+        */
+
+        localStorage.clear();
+
+
+        window.location.href =
+            "index.html";
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            "Delete account error:",
+            error
+        );
+
+
+        /*
+           Firebase security के कारण कभी-कभी
+           recent login required हो सकता है।
+        */
+
+        if (
+            error.code ===
+            "auth/requires-recent-login"
+        ) {
+
+            showStatus(
+                "Security के लिए दोबारा Login करना जरूरी है। पहले Logout करके फिर Login करें।"
+            );
+
+        }
+
+        else {
+
+            showStatus(
+                error.message ||
+                "Account delete नहीं हो पाया।"
+            );
+
+        }
+
+
+        button.disabled =
+            false;
+
+
+        button.innerText =
+            "Delete My Account";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

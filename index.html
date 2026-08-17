@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Learn with Unique Educate
+    </title>
+
+
+    <!-- PWA -->
+
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
+
+    <meta
+        name="theme-color"
+        content="#1d3557"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+
+    <!-- Firebase -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+</head>
+
+
+<body class="auth-body">
+
+
+<div class="auth-container">
+
+
+    <h2>
+        Learn with Unique Educate
+    </h2>
+
+
+    <p class="subtitle">
+        अपनी पढ़ाई शुरू करें
+    </p>
+
+
+    <!-- =========================
+         LOGIN / REGISTER TABS
+    ========================== -->
+
+    <div class="tab-buttons">
+
+        <button
+            type="button"
+            class="tab-btn active"
+            onclick="switchTab('login')"
+        >
+            Login
+        </button>
+
+
+        <button
+            type="button"
+            class="tab-btn"
+            onclick="switchTab('register')"
+        >
+            Register
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <div
+        id="login-section"
+        class="form-section active"
+    >
+
+
+        <div class="method-select">
+
+            <button
+                type="button"
+                class="method-btn active"
+                onclick="setLoginMethod('email')"
+            >
+                Email
+            </button>
+
+
+            <button
+                type="button"
+                class="method-btn"
+                onclick="setLoginMethod('mobile')"
+            >
+                Mobile OTP
+            </button>
+
+        </div>
+
+
+        <!-- EMAIL LOGIN -->
+
+        <form
+            id="email-login-form"
+            onsubmit="handleEmailLogin(event)"
+        >
+
+
+            <div class="input-group">
+
+                <label>
+                    Email ID
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="अपना email डालें"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="अपना password डालें"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="email-login-btn"
+                class="primary-btn"
+            >
+                Login करें
+            </button>
+
+
+        </form>
+
+
+        <!-- MOBILE OTP -->
+
+        <div
+            id="mobile-login-section"
+            style="display:none;"
+        >
+
+
+            <div class="input-group">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone-number"
+                    placeholder="+91XXXXXXXXXX"
+                >
+
+            </div>
+
+
+            <div
+                id="recaptcha-container"
+                style="margin-bottom:10px;"
+            ></div>
+
+
+            <button
+                type="button"
+                id="send-otp-btn"
+                class="primary-btn"
+                onclick="sendPhoneOTP()"
+            >
+                OTP भेजें
+            </button>
+
+
+            <div
+                id="otp-section"
+                style="display:none; margin-top:12px;"
+            >
+
+                <div class="input-group">
+
+                    <label>
+                        OTP
+                    </label>
+
+                    <input
+                        type="number"
+                        id="phone-otp"
+                        placeholder="6 digit OTP"
+                        maxlength="6"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    onclick="verifyPhoneOTP()"
+                >
+                    Verify OTP
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="divider">
+            <span>या</span>
+        </div>
+
+
+        <!-- GOOGLE -->
+
+        <button
+            type="button"
+            class="google-btn"
+            onclick="googleSignIn()"
+        >
+
+            <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+            >
+
+            Google से Login करें
+
+        </button>
+
+
+    </div>
+
+
+    <!-- =========================
+         REGISTER
+    ========================== -->
+
+    <div
+        id="register-section"
+        class="form-section"
+    >
+
+
+        <div class="info-box">
+
+            नया account बनाने पर आपका account
+            <b>Student</b> role से शुरू होगा।
+            Admin role केवल Firebase में
+            authorized user को दिया जाएगा।
+
+        </div>
+
+
+        <form
+            onsubmit="handleRegister(event)"
+        >
+
+
+            <div class="input-group">
+
+                <label>
+                    पूरा नाम
+                </label>
+
+                <input
+                    type="text"
+                    id="reg-name"
+                    placeholder="अपना पूरा नाम डालें"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="reg-email"
+                    placeholder="अपना email डालें"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="reg-password"
+                    placeholder="कम से कम 6 characters"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>
+                    Password दोबारा डालें
+                </label>
+
+                <input
+                    type="password"
+                    id="reg-confirm-password"
+                    placeholder="Password confirm करें"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="register-btn"
+                class="primary-btn"
+            >
+                Register करें
+            </button>
+
+
+        </form>
+
+
+        <div class="divider">
+            <span>या</span>
+        </div>
+
+
+        <button
+            type="button"
+            class="google-btn"
+            onclick="googleSignIn()"
+        >
+
+            <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                alt="Google"
+            >
+
+            Google से Register करें
+
+        </button>
+
+
+    </div>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+
+    authDomain:
+        "learn-with-unique-educate.firebaseapp.com",
+
+    projectId:
+        "learn-with-unique-educate",
+
+    storageBucket:
+        "learn-with-unique-educate.firebasestorage.app",
+
+    messagingSenderId:
+        "64004571178",
+
+    appId:
+        "1:64004571178:web:8b528a06ec0084aa458353",
+
+    measurementId:
+        "G-WXEGX4Y38V"
+
+};
+
+
+/* =========================================================
+   FIREBASE INITIALIZE
+========================================================= */
+
+if (
+    !firebase.apps.length
+) {
+
+    firebase.initializeApp(
+        firebaseConfig
+    );
+
+}
+
+
+const auth =
+    firebase.auth();
+
+
+const db =
+    firebase.firestore();
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+let confirmationResult =
+    null;
+
+
+let recaptchaVerifier =
+    null;
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+function showMessage(
+    message,
+    success = false
+) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.innerText =
+        message;
+
+
+    box.style.color =
+        success
+            ? "#198754"
+            : "#d9534f";
+
+}
+
+
+/* =========================================================
+   TAB SWITCH
+========================================================= */
+
+function switchTab(
+    tab
+) {
+
+
+    const tabs =
+        document.querySelectorAll(
+            ".tab-btn"
+        );
+
+
+    const sections =
+        document.querySelectorAll(
+            ".form-section"
+        );
+
+
+    tabs.forEach(
+        function(button) {
+
+            button.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    sections.forEach(
+        function(section) {
+
+            section.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    if (
+        tab === "login"
+    ) {
+
+        tabs[0].classList.add(
+            "active"
+        );
+
+
+        document
+            .getElementById(
+                "login-section"
+            )
+            .classList.add(
+                "active"
+            );
+
+    }
+
+
+    else {
+
+        tabs[1].classList.add(
+            "active"
+        );
+
+
+        document
+            .getElementById(
+                "register-section"
+            )
+            .classList.add(
+                "active"
+            );
+
+    }
+
+
+    showMessage(
+        "",
+        true
+    );
+
+}
+
+
+/* =========================================================
+   LOGIN METHOD
+========================================================= */
+
+function setLoginMethod(
+    method
+) {
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".method-btn"
+        );
+
+
+    buttons[0].classList.toggle(
+        "active",
+        method === "email"
+    );
+
+
+    buttons[1].classList.toggle(
+        "active",
+        method === "mobile"
+    );
+
+
+    document.getElementById(
+        "email-login-form"
+    ).style.display =
+        method === "email"
+            ? "block"
+            : "none";
+
+
+    document.getElementById(
+        "mobile-login-section"
+    ).style.display =
+        method === "mobile"
+            ? "block"
+            : "none";
+
+
+    if (
+        method === "mobile"
+    ) {
+
+        initializeRecaptcha();
+
+    }
+
+}
+
+
+/* =========================================================
+   EMAIL LOGIN
+========================================================= */
+
+async function handleEmailLogin(
+    event
+) {
+
+    event.preventDefault();
+
+
+    const email =
+        document
+            .getElementById(
+                "login-email"
+            )
+            .value
+            .trim();
+
+
+    const password =
+        document
+            .getElementById(
+                "login-password"
+            )
+            .value;
+
+
+    const button =
+        document.getElementById(
+            "email-login-btn"
+        );
+
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        "Login हो रहा है...";
+
+
+    try {
+
+        const result =
+            await auth
+                .signInWithEmailAndPassword(
+                    email,
+                    password
+                );
+
+
+        await loadUserProfile(
+            result.user
+        );
+
+
+        showMessage(
+            "Login सफल हुआ।",
+            true
+        );
+
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "home.html";
+
+            },
+            500
+        );
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            getFirebaseError(
+                error
+            )
+        );
+
+    }
+
+
+    finally {
+
+        button.disabled =
+            false;
+
+
+        button.innerText =
+            "Login करें";
+
+    }
+
+}
+
+
+/* =========================================================
+   REGISTER
+========================================================= */
+
+async function handleRegister(
+    event
+) {
+
+    event.preventDefault();
+
+
+    const name =
+        document
+            .getElementById(
+                "reg-name"
+            )
+            .value
+            .trim();
+
+
+    const email =
+        document
+            .getElementById(
+                "reg-email"
+            )
+            .value
+            .trim();
+
+
+    const password =
+        document
+            .getElementById(
+                "reg-password"
+            )
+            .value;
+
+
+    const confirmPassword =
+        document
+            .getElementById(
+                "reg-confirm-password"
+            )
+            .value;
+
+
+    const button =
+        document.getElementById(
+            "register-btn"
+        );
+
+
+    if (
+        password !==
+        confirmPassword
+    ) {
+
+        showMessage(
+            "दोनों password एक जैसे नहीं हैं।"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        password.length < 6
+    ) {
+
+        showMessage(
+            "Password कम से कम 6 characters का होना चाहिए।"
+        );
+
+        return;
+
+    }
+
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        "Account बन रहा है...";
+
+
+    try {
+
+        const result =
+            await auth
+                .createUserWithEmailAndPassword(
+                    email,
+                    password
+                );
+
+
+        const user =
+            result.user;
+
+
+        /*
+           Firebase profile
+        */
+
+        await user.updateProfile({
+
+            displayName:
+                name
+
+        });
+
+
+        /*
+           Firestore user profile
+
+           हर नया account:
+           student role
+        */
+
+        await db
+            .collection(
+                "users"
+            )
+            .doc(
+                user.uid
+            )
+            .set({
+
+                uid:
+                    user.uid,
+
+                name:
+                    name,
+
+                email:
+                    email,
+
+                phone:
+                    "",
+
+                role:
+                    "student",
+
+                approvalStatus:
+                    "approved",
+
+                provider:
+                    "password",
+
+                createdAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp(),
+
+                updatedAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp()
+
+            });
+
+
+        saveLocalSession(
+            user,
+            "student",
+            name
+        );
+
+
+        showMessage(
+            "Registration सफल हुआ।",
+            true
+        );
+
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "home.html";
+
+            },
+            700
+        );
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            getFirebaseError(
+                error
+            )
+        );
+
+    }
+
+
+    finally {
+
+        button.disabled =
+            false;
+
+
+        button.innerText =
+            "Register करें";
+
+    }
+
+}
+
+
+/* =========================================================
+   GOOGLE LOGIN / REGISTER
+========================================================= */
+
+async function googleSignIn()
+{
+
+    const provider =
+        new firebase.auth
+            .GoogleAuthProvider();
+
+
+    try {
+
+        const result =
+            await auth
+                .signInWithPopup(
+                    provider
+                );
+
+
+        await loadUserProfile(
+            result.user
+        );
+
+
+        window.location.href =
+            "home.html";
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            getFirebaseError(
+                error
+            )
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RECAPTCHA
+========================================================= */
+
+function initializeRecaptcha()
+{
+
+    if (
+        recaptchaVerifier
+    ) {
+
+        return;
+
+    }
+
+
+    recaptchaVerifier =
+        new firebase.auth
+            .RecaptchaVerifier(
+                "recaptcha-container",
+                {
+
+                    size:
+                        "normal",
+
+                    callback:
+                        function() {
+
+                            showMessage(
+                                "Verification complete.",
+                                true
+                            );
+
+                        },
+
+                    "expired-callback":
+                        function() {
+
+                            showMessage(
+                                "reCAPTCHA expire हो गया। दोबारा करें।"
+                            );
+
+                        }
+
+                }
+            );
+
+
+    recaptchaVerifier.render();
+
+}
+
+
+/* =========================================================
+   SEND PHONE OTP
+========================================================= */
+
+async function sendPhoneOTP()
+{
+
+    const phone =
+        document
+            .getElementById(
+                "phone-number"
+            )
+            .value
+            .trim();
+
+
+    if (
+        !phone
+    ) {
+
+        showMessage(
+            "Mobile number डालें।"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        initializeRecaptcha();
+
+
+        confirmationResult =
+            await auth
+                .signInWithPhoneNumber(
+                    phone,
+                    recaptchaVerifier
+                );
+
+
+        document.getElementById(
+            "otp-section"
+        ).style.display =
+            "block";
+
+
+        showMessage(
+            "OTP भेज दिया गया है।",
+            true
+        );
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            getFirebaseError(
+                error
+            )
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   VERIFY PHONE OTP
+========================================================= */
+
+async function verifyPhoneOTP()
+{
+
+    const otp =
+        document
+            .getElementById(
+                "phone-otp"
+            )
+            .value
+            .trim();
+
+
+    if (
+        !confirmationResult
+    ) {
+
+        showMessage(
+            "पहले OTP भेजें।"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        otp.length !== 6
+    ) {
+
+        showMessage(
+            "6 digit OTP डालें।"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        const result =
+            await confirmationResult
+                .confirm(
+                    otp
+                );
+
+
+        await loadUserProfile(
+            result.user
+        );
+
+
+        window.location.href =
+            "home.html";
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            error
+        );
+
+
+        showMessage(
+            getFirebaseError(
+                error
+            )
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LOAD USER PROFILE
+========================================================= */
+
+async function loadUserProfile(
+    user
+) {
+
+    let role =
+        "student";
+
+
+    let name =
+        user.displayName ||
+        "Student";
+
+
+    try {
+
+        const userRef =
+            db
+                .collection(
+                    "users"
+                )
+                .doc(
+                    user.uid
+                );
+
+
+        const userDoc =
+            await userRef.get();
+
+
+        if (
+            userDoc.exists
+        ) {
+
+            const data =
+                userDoc.data();
+
+
+            /*
+               Role Firebase से लिया जाएगा।
+            */
+
+            if (
+                data.role
+            ) {
+
+                role =
+                    data.role;
+
+            }
+
+
+            if (
+                data.name
+            ) {
+
+                name =
+                    data.name;
+
+            }
+
+
+            /*
+               Last login update
+            */
+
+            await userRef.update({
+
+                updatedAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp()
+
+            });
+
+        }
+
+
+        else {
+
+            /*
+               Google / Phone user का
+               पहली बार account बनना।
+            */
+
+            await userRef.set({
+
+                uid:
+                    user.uid,
+
+                name:
+                    name,
+
+                email:
+                    user.email ||
+                    "",
+
+                phone:
+                    user.phoneNumber ||
+                    "",
+
+                role:
+                    "student",
+
+                approvalStatus:
+                    "approved",
+
+                provider:
+                    user.providerData &&
+                    user.providerData[0]
+                        ? user.providerData[0]
+                            .providerId
+                        : "unknown",
+
+                createdAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp(),
+
+                updatedAt:
+                    firebase.firestore
+                        .FieldValue
+                        .serverTimestamp()
+
+            });
+
+        }
+
+    }
+
+
+    catch (
+        error
+    ) {
+
+        console.error(
+            "Profile Error:",
+            error
+        );
+
+    }
+
+
+    saveLocalSession(
+        user,
+        role,
+        name
+    );
+
+}
+
+
+/* =========================================================
+   LOCAL SESSION
+========================================================= */
+
+function saveLocalSession(
+    user,
+    role,
+    name
+) {
+
+    localStorage.setItem(
+        "userRole",
+        role
+    );
+
+
+    localStorage.setItem(
+        "userEmail",
+        user.email ||
+        ""
+    );
+
+
+    localStorage.setItem(
+        "userName",
+        name ||
+        user.displayName ||
+        "Student"
+    );
+
+
+    localStorage.setItem(
+        "userUid",
+        user.uid
+    );
+
+}
+
+
+/* =========================================================
+   FIREBASE ERROR MESSAGE
+========================================================= */
+
+function getFirebaseError(
+    error
+) {
+
+    if (
+        !error
+    ) {
+
+        return "कुछ गलत हो गया।";
+
+    }
+
+
+    switch (
+        error.code
+    ) {
+
+
+        case
+        "auth/invalid-email":
+
+            return "Email सही नहीं है।";
+
+
+        case
+        "auth/user-not-found":
+
+            return "यह account मौजूद नहीं है।";
+
+
+        case
+        "auth/wrong-password":
+
+            return "Password गलत है।";
+
+
+        case
+        "auth/invalid-credential":
+
+            return "Email या Password गलत है।";
+
+
+        case
+        "auth/email-already-in-use":
+
+            return "यह Email पहले से registered है।";
+
+
+        case
+        "auth/weak-password":
+
+            return "Password कम से कम 6 characters का रखें।";
+
+
+        case
+        "auth/too-many-requests":
+
+            return "बहुत ज्यादा attempts हुए हैं। थोड़ी देर बाद कोशिश करें।";
+
+
+        case
+        "auth/invalid-phone-number":
+
+            return "Mobile number सही format में डालें।";
+
+
+        case
+        "auth/invalid-verification-code":
+
+            return "OTP गलत है।";
+
+
+        case
+        "auth/code-expired":
+
+            return "OTP expire हो गया। नया OTP लें।";
+
+
+        case
+        "auth/popup-closed-by-user":
+
+            return "Google Login बंद कर दिया गया।";
+
+
+        case
+        "auth/popup-blocked":
+
+            return "Browser ने Google Login popup को block कर दिया।";
+
+
+        default:
+
+            return (
+                error.message ||
+                "कुछ गलत हो गया।"
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   ALREADY LOGGED IN
+========================================================= */
+
+auth.onAuthStateChanged(
+    function(user) {
+
+        if (
+            user
+        ) {
+
+            console.log(
+                "Firebase user:",
+                user.uid
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   SERVICE WORKER
+========================================================= */
+
+if (
+    "serviceWorker" in navigator
+) {
+
+    window.addEventListener(
+        "load",
+        function() {
+
+            navigator.serviceWorker
+                .register(
+                    "/service-worker.js"
+                )
+
+                .then(
+                    function(registration) {
+
+                        console.log(
+                            "Service Worker registered:",
+                            registration.scope
+                        );
+
+                    }
+                )
+
+                .catch(
+                    function(error) {
+
+                        console.error(
+                            "Service Worker error:",
+                            error
+                        );
+
+                    }
+                );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "Learn with Unique Educate",
+  "short_name": "Unique Educate",
+  "description": "Learn with Unique Educate - Class 1 to 12 and Competitive Exam Preparation",
+  "lang": "hi",
+  "dir": "ltr",
+
+  "start_url": "./index.html",
+  "scope": "./",
+
+  "display": "standalone",
+
+  "background_color": "#f4f6f9",
+  "theme_color": "#1d3557",
+
+  "orientation": "portrait",
+
+  "categories": [
+    "education",
+    "learning"
+  ],
+
+  "icons": [
+    {
+      "src": "icon-192.1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

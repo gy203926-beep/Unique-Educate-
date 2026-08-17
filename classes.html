@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Select & Study - Learn with Unique Educate</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <style>
+
+        body {
+            display: block;
+            background: #f4f6f9;
+            padding-bottom: 80px;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e3c72;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 0;
+            width: 35px;
+            height: 35px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .container {
+            padding: 15px;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .select-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .select-card {
+            background: #fff;
+            padding: 20px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .select-card:hover {
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+        }
+
+        .select-card h3 {
+            font-size: 16px;
+            color: #1e3c72;
+            margin: 0 0 6px;
+        }
+
+        .select-card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        .section-title {
+            font-size: 15px;
+            color: #333;
+            margin: 0 0 10px;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: #777;
+            margin: 0 0 15px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-box {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+        }
+
+        .section-box h3 {
+            font-size: 15px;
+            color: #1e3c72;
+            margin: 0 0 12px;
+            border-bottom: 2px solid #f1f1f1;
+            padding-bottom: 8px;
+        }
+
+        .item-card {
+            background: #f8f9fa;
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .item-info h4 {
+            font-size: 13px;
+            color: #333;
+            margin: 0 0 3px;
+            word-break: break-word;
+        }
+
+        .item-info p {
+            font-size: 10px;
+            color: #777;
+            margin: 0;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .view-btn,
+        .delete-btn {
+            padding: 6px 9px;
+            border: none;
+            border-radius: 5px;
+            font-size: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .view-btn {
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            padding: 15px 5px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+            min-width: 55px;
+        }
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .select-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="header">
+
+        <button
+            class="back-btn"
+            onclick="goBack()"
+        >
+            ←
+        </button>
+
+        <h1 id="page-title">
+            Study Portal
+        </h1>
+
+    </div>
+
+
+    <div
+        class="container"
+        id="main-container"
+    >
+
+        <div id="dynamic-view"></div>
+
+    </div>
+
+
+    <div class="bottom-nav">
+
+        <a
+            href="home.html"
+            class="nav-item"
+        >
+            <span>🏠</span>
+            Home
+        </a>
+
+
+        <a
+            href="notes.html"
+            class="nav-item"
+        >
+            <span>📚</span>
+            Notes
+        </a>
+
+
+        <a
+            href="test.html"
+            class="nav-item"
+        >
+            <span>📝</span>
+            Test
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-item"
+        >
+            <span>👤</span>
+            Profile
+        </a>
+
+    </div>
+
+
+<script>
+
+
+/* =========================================================
+   FIREBASE CONFIG
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+
+    authDomain:
+        "learn-with-unique-educate.firebaseapp.com",
+
+    projectId:
+        "learn-with-unique-educate",
+
+    storageBucket:
+        "learn-with-unique-educate.firebasestorage.app",
+
+    messagingSenderId:
+        "64004571178",
+
+    appId:
+        "1:64004571178:web:8b528a06ec0084aa458353",
+
+    measurementId:
+        "G-WXEGX4Y38V"
+
+};
+
+
+/* =========================================================
+   FIREBASE INITIALIZATION
+========================================================= */
+
+if (!firebase.apps.length) {
+
+    firebase.initializeApp(
+        firebaseConfig
+    );
+
+}
+
+const db =
+    firebase.firestore();
+
+
+/* =========================================================
+   URL PARAMETERS
+========================================================= */
+
+const urlParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const type =
+    urlParams.get("type");
+
+const val =
+    urlParams.get("val");
+
+const sub =
+    urlParams.get("sub");
+
+
+/* =========================================================
+   PAGE ELEMENTS
+========================================================= */
+
+const pageTitle =
+    document.getElementById(
+        "page-title"
+    );
+
+const dynamicView =
+    document.getElementById(
+        "dynamic-view"
+    );
+
+
+/* =========================================================
+   USER ROLE
+========================================================= */
+
+const userRole =
+    localStorage.getItem(
+        "userRole"
+    );
+
+
+/* =========================================================
+   PAGE ROUTING
+========================================================= */
+
+/*
+   अगर sub मौजूद है तो सीधे Study Portal खोलें।
+
+   अगर class का val मौजूद है लेकिन sub नहीं है,
+   तो अब Class 1-12 दोबारा नहीं दिखेंगे।
+
+   Home से चुना गया:
+   Class 1-5
+   Class 6-8
+   Class 9-10
+   Class 11-12
+
+   उस group के अंदर class चुनने के बाद
+   सीधे Study Portal खुलेगा।
+*/
+
+if (sub) {
+
+    showStudyPortal();
+
+}
+
+else if (type === "class" && val) {
+
+    openSelectedClassDirectly();
+
+}
+
+else {
+
+    showSelectionPage();
+
+}
+
+
+/* =========================================================
+   OPEN SELECTED CLASS DIRECTLY
+========================================================= */
+
+function openSelectedClassDirectly() {
+
+    const selectedClass =
+        decodeURIComponent(
+            val
+        );
+
+
+    /*
+       Selected class को localStorage में भी save करें।
+    */
+
+    localStorage.setItem(
+        "selectedClass",
+        selectedClass
+    );
+
+
+    /*
+       सीधे Study Portal खोलें।
+    */
+
+    const params =
+        new URLSearchParams();
+
+
+    params.set(
+        "type",
+        "class"
+    );
+
+
+    params.set(
+        "val",
+        selectedClass
+    );
+
+
+    params.set(
+        "sub",
+        selectedClass
+    );
+
+
+    window.location.replace(
+        "classes.html?" +
+        params.toString()
+    );
+
+}
+
+
+/* =========================================================
+   SELECTION PAGE
+========================================================= */
+
+function showSelectionPage() {
+
+
+    /* -----------------------------------------
+       CLASS SECTION
+    ------------------------------------------ */
+
+    if (type === "class") {
+
+        const classTitle =
+            val
+                ? decodeURIComponent(val)
+                : "Apni Class Chunein";
+
+
+        pageTitle.innerText =
+            classTitle + " - Classes";
+
+
+        let classCards = "";
+
+
+        /*
+           यह fallback केवल तभी चलेगा जब
+           classes.html को बिना selected class
+           के खोला जाए।
+
+           अब Class 1-12 को दोबारा दिखाने की
+           जरूरत नहीं है।
+        */
+
+        dynamicView.innerHTML = `
+
+            <h3 class="section-title">
+                अपनी कक्षा चुनें
+            </h3>
+
+            <p class="section-subtitle">
+                कृपया Home से अपनी Class चुनें।
+            </p>
+
+            <div class="select-grid">
+
+                <div
+                    class="select-card"
+                    onclick="goBack()"
+                >
+
+                    <h3>
+                        🏠 Home पर जाएँ
+                    </h3>
+
+                    <p>
+                        अपनी Class चुनने के लिए
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    /* -----------------------------------------
+       COMPETITIVE EXAMS
+    ------------------------------------------ */
+
+    if (type === "exam") {
+
+        const examTitle =
+            val
+                ? decodeURIComponent(val)
+                : "Competitive Exams";
+
+
+        pageTitle.innerText =
+            examTitle + " - Exams";
+
+
+        const decodedVal =
+            examTitle;
+
+
+        let sub1;
+        let sub2;
+
+
+        if (
+            decodedVal
+                .toLowerCase()
+                .includes("bank")
+        ) {
+
+            sub1 =
+                "IBPS PO / Clerk";
+
+            sub2 =
+                "RRB NTPC / Group D";
+
+        }
+
+        else {
+
+            sub1 =
+                "UPSC Civil Services";
+
+            sub2 =
+                "SSC CGL / CHSL";
+
+        }
+
+
+        dynamicView.innerHTML = `
+
+            <h3 class="section-title">
+                ${escapeHTML(examTitle)}
+            </h3>
+
+            <p class="section-subtitle">
+                अपना exam चुनें।
+            </p>
+
+            <div class="select-grid">
+
+                <div
+                    class="select-card"
+                    onclick="selectSubClass('${escapeJS(sub1)}')"
+                >
+
+                    <h3>
+                        ${escapeHTML(sub1)}
+                    </h3>
+
+                    <p>
+                        Complete Material
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="select-card"
+                    onclick="selectSubClass('${escapeJS(sub2)}')"
+                >
+
+                    <h3>
+                        ${escapeHTML(sub2)}
+                    </h3>
+
+                    <p>
+                        Complete Material
+                    </p>
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    /* -----------------------------------------
+       VIDEO COURSES
+    ------------------------------------------ */
+
+    pageTitle.innerText =
+        "Video Lectures";
+
+
+    dynamicView.innerHTML = `
+
+        <h3 class="section-title">
+            Video Courses चुनें
+        </h3>
+
+        <p class="section-subtitle">
+            Topic और lecture के अनुसार course चुनें।
+        </p>
+
+
+        <div class="select-grid">
+
+            <div
+                class="select-card"
+                onclick="selectSubClass('Chapter Videos')"
+            >
+
+                <h3>
+                    📚 Chapter Videos
+                </h3>
+
+                <p>
+                    Topic wise lectures
+                </p>
+
+            </div>
+
+
+            <div
+                class="select-card"
+                onclick="selectSubClass('Live Sessions')"
+            >
+
+                <h3>
+                    🎥 Live Sessions
+                </h3>
+
+                <p>
+                    Recorded & Live
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================================
+   SELECT SUB CLASS
+========================================================= */
+
+function selectSubClass(
+    subName
+) {
+
+    const params =
+        new URLSearchParams();
+
+
+    if (type) {
+
+        params.set(
+            "type",
+            type
+        );
+
+    }
+
+
+    if (val) {
+
+        params.set(
+            "val",
+            val
+        );
+
+    }
+
+
+    params.set(
+        "sub",
+        subName
+    );
+
+
+    window.location.href =
+        "classes.html?" +
+        params.toString();
+
+}
+
+
+/* =========================================================
+   STUDY PORTAL
+========================================================= */
+
+function showStudyPortal() {
+
+
+    const decodedSub =
+        decodeURIComponent(
+            sub
+        );
+
+
+    pageTitle.innerText =
+        decodedSub +
+        " - Study Portal";
+
+
+    dynamicView.innerHTML = `
+
+        <h3 class="section-title">
+            ${escapeHTML(decodedSub)}
+        </h3>
+
+        <p class="section-subtitle">
+            नीचे उपलब्ध PDF Notes और Video Lectures देखें।
+        </p>
+
+
+        <div class="content-grid">
+
+
+            <div class="section-box">
+
+                <h3>
+                    📄 PDF Notes & Materials
+                </h3>
+
+                <div id="pdf-list">
+
+                    <div class="loading">
+                        PDF loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-box">
+
+                <h3>
+                    🎥 Video Lectures
+                </h3>
+
+                <div id="video-list">
+
+                    <div class="loading">
+                        Videos loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+
+    fetchContentData();
+
+}
+
+
+/* =========================================================
+   FETCH CONTENT
+========================================================= */
+
+function fetchContentData() {
+
+    const target =
+        decodeURIComponent(
+            sub
+        );
+
+
+    db.collection(
+        "studyMaterial"
+    )
+
+    .where(
+        "target",
+        "==",
+        target
+    )
+
+    .onSnapshot(
+
+        (snapshot) => {
+
+            const pdfs = [];
+
+            const videos = [];
+
+
+            snapshot.forEach(
+                (doc) => {
+
+                    const item = {
+
+                        id:
+                            doc.id,
+
+                        ...doc.data()
+
+                    };
+
+
+                    if (
+                        item.fileType ===
+                        "pdf"
+                    ) {
+
+                        pdfs.push(
+                            item
+                        );
+
+                    }
+
+                    else if (
+                        item.fileType ===
+                        "video"
+                    ) {
+
+                        videos.push(
+                            item
+                        );
+
+                    }
+
+                }
+            );
+
+
+            renderPdfs(
+                pdfs
+            );
+
+
+            renderVideos(
+                videos
+            );
+
+        },
+
+        (error) => {
+
+            console.error(
+                "Firestore error:",
+                error
+            );
+
+
+            const pdfList =
+                document.getElementById(
+                    "pdf-list"
+                );
+
+            const videoList =
+                document.getElementById(
+                    "video-list"
+                );
+
+
+            if (pdfList) {
+
+                pdfList.innerHTML = `
+                    <p class="empty-message">
+                        PDF load नहीं हो पाए।
+                    </p>
+                `;
+
+            }
+
+
+            if (videoList) {
+
+                videoList.innerHTML = `
+                    <p class="empty-message">
+                        Video load नहीं हो पाए।
+                    </p>
+                `;
+
+            }
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   RENDER PDF
+========================================================= */
+
+function renderPdfs(
+    pdfs
+) {
+
+    const pdfList =
+        document.getElementById(
+            "pdf-list"
+        );
+
+
+    if (!pdfList) {
+        return;
+    }
+
+
+    if (
+        pdfs.length === 0
+    ) {
+
+        pdfList.innerHTML = `
+
+            <p class="empty-message">
+                📄 इस section में अभी कोई PDF उपलब्ध नहीं है।
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    pdfList.innerHTML = "";
+
+
+    pdfs.forEach(
+        (item) => {
+
+            const link =
+                item.link ||
+                item.fileUrl ||
+                "";
+
+
+            if (!link) {
+                return;
+            }
+
+
+            pdfList.innerHTML += `
+
+                <div class="item-card">
+
+                    <div class="item-info">
+
+                        <h4>
+                            ${escapeHTML(
+                                item.title ||
+                                "PDF Notes"
+                            )}
+                        </h4>
+
+                        <p>
+                            PDF Notes
+                        </p>
+
+                    </div>
+
+
+                    <div class="action-btns">
+
+                        <a
+                            href="${escapeAttribute(link)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="view-btn"
+                        >
+                            View
+                        </a>
+
+
+                        ${
+                            userRole === "admin"
+                            ?
+                            `
+                            <button
+                                class="delete-btn"
+                                onclick="deleteContent('${escapeJS(item.id)}')"
+                            >
+                                Delete
+                            </button>
+                            `
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   RENDER VIDEOS
+========================================================= */
+
+function renderVideos(
+    videos
+) {
+
+    const videoList =
+        document.getElementById(
+            "video-list"
+        );
+
+
+    if (!videoList) {
+        return;
+    }
+
+
+    if (
+        videos.length === 0
+    ) {
+
+        videoList.innerHTML = `
+
+            <p class="empty-message">
+                🎥 इस section में अभी कोई video उपलब्ध नहीं है।
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    videoList.innerHTML = "";
+
+
+    videos.forEach(
+        (item) => {
+
+            const link =
+                item.link ||
+                item.fileUrl ||
+                "";
+
+
+            if (!link) {
+                return;
+            }
+
+
+            videoList.innerHTML += `
+
+                <div class="item-card">
+
+                    <div class="item-info">
+
+                        <h4>
+                            ${escapeHTML(
+                                item.title ||
+                                "Video Lecture"
+                            )}
+                        </h4>
+
+                        <p>
+                            Video Lecture
+                        </p>
+
+                    </div>
+
+
+                    <div class="action-btns">
+
+                        <a
+                            href="${escapeAttribute(link)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="view-btn"
+                        >
+                            Watch
+                        </a>
+
+
+                        ${
+                            userRole === "admin"
+                            ?
+                            `
+                            <button
+                                class="delete-btn"
+                                onclick="deleteContent('${escapeJS(item.id)}')"
+                            >
+                                Delete
+                            </button>
+                            `
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   DELETE CONTENT
+========================================================= */
+
+async function deleteContent(
+    id
+) {
+
+    if (
+        userRole !==
+        "admin"
+    ) {
+
+        alert(
+            "Sirf Admin content delete kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    const confirmation =
+        confirm(
+            "Kya aap is content ko delete karna chahte hain?"
+        );
+
+
+    if (!confirmation) {
+        return;
+    }
+
+
+    try {
+
+        await db
+            .collection(
+                "studyMaterial"
+            )
+            .doc(id)
+            .delete();
+
+
+        alert(
+            "✅ Content delete ho gaya."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Delete Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+function goBack() {
+
+    if (sub) {
+
+        /*
+           Study Portal से वापस उसी
+           selected class/group पर जाएँ।
+        */
+
+        let url =
+            "classes.html";
+
+
+        const params =
+            new URLSearchParams();
+
+
+        if (type) {
+
+            params.set(
+                "type",
+                type
+            );
+
+        }
+
+
+        if (val) {
+
+            params.set(
+                "val",
+                val
+            );
+
+        }
+
+
+        if (
+            params.toString()
+        ) {
+
+            url +=
+                "?" +
+                params.toString();
+
+        }
+
+
+        window.location.href =
+            url;
+
+        return;
+
+    }
+
+
+    /*
+       अब selected class की स्थिति में
+       वापस Home जाएँ।
+    */
+
+    window.location.href =
+        "home.html";
+
+}
+
+
+/* =========================================================
+   SECURITY HELPERS
+========================================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeAttribute(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeJS(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /\\/g,
+            "\\\\"
+        )
+
+        .replace(
+            /'/g,
+            "\\'"
+        );
+
+}
+
+</script>
+
+</body>
+
+</html>

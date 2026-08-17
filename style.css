@@ -1,0 +1,1195 @@
+/* =========================================================
+   LEARN WITH UNIQUE EDUCATE
+   MAIN STYLE SHEET
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    min-height: 100vh;
+    background: #f4f6f9;
+    color: #222;
+}
+
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =========================================================
+   AUTH PAGE
+========================================================= */
+
+body.auth-body {
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef3f9,
+            #f8fafc
+        );
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+
+/* =========================================================
+   AUTH CONTAINER
+========================================================= */
+
+.auth-container {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    background: #ffffff;
+
+    padding: 30px 25px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, 0.09);
+
+    text-align: center;
+
+    border: 1px solid
+        rgba(29, 53, 87, 0.06);
+
+}
+
+
+/* =========================================================
+   AUTH TITLE
+========================================================= */
+
+.auth-container h2 {
+
+    color: #1d3557;
+
+    font-size: 1.6rem;
+
+    font-weight: 700;
+
+    margin-bottom: 5px;
+
+}
+
+
+.subtitle {
+
+    color: #6c757d;
+
+    font-size: 0.9rem;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* =========================================================
+   LOGIN / REGISTER TABS
+========================================================= */
+
+.tab-buttons {
+
+    display: flex;
+
+    width: 100%;
+
+    background: #eef2f7;
+
+    padding: 4px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.tab-btn {
+
+    flex: 1;
+
+    padding: 10px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #555;
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    border-radius: 8px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+.tab-btn:hover {
+
+    color: #1d3557;
+
+}
+
+
+.tab-btn.active {
+
+    background: #ffffff;
+
+    color: #1d3557;
+
+    box-shadow:
+        0 2px 7px
+        rgba(0, 0, 0, 0.10);
+
+}
+
+
+/* =========================================================
+   FORM SECTIONS
+========================================================= */
+
+.form-section {
+
+    display: none;
+
+}
+
+
+.form-section.active {
+
+    display: block;
+
+    animation:
+        fadeIn
+        0.25s
+        ease-in-out;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(6px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   LOGIN METHOD BUTTONS
+========================================================= */
+
+.method-select {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.method-btn {
+
+    flex: 1;
+
+    padding: 8px 14px;
+
+    border: 1px solid
+        #dcdfe6;
+
+    background: #ffffff;
+
+    color: #666;
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+
+    transition:
+        all 0.25s ease;
+
+}
+
+
+.method-btn:hover {
+
+    border-color: #1d3557;
+
+    color: #1d3557;
+
+}
+
+
+.method-btn.active {
+
+    background: #1d3557;
+
+    color: #ffffff;
+
+    border-color: #1d3557;
+
+}
+
+
+/* =========================================================
+   INPUT GROUP
+========================================================= */
+
+.input-group {
+
+    text-align: left;
+
+    margin-bottom: 16px;
+
+}
+
+
+.input-group label {
+
+    display: block;
+
+    color: #1d3557;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    margin-bottom: 6px;
+
+}
+
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+
+    width: 100%;
+
+    padding: 12px 14px;
+
+    background: #ffffff;
+
+    border: 1.5px solid
+        #dcdfe6;
+
+    border-radius: 8px;
+
+    color: #222;
+
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+.input-group textarea {
+
+    min-height: 100px;
+
+    resize: vertical;
+
+}
+
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+
+    color: #9aa0a6;
+
+}
+
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+
+    border-color: #1d3557;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(29, 53, 87, 0.10);
+
+}
+
+
+/* =========================================================
+   PRIMARY BUTTON
+========================================================= */
+
+.primary-btn {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #1d3557;
+
+    color: #ffffff;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.1s ease,
+        opacity 0.25s ease;
+
+}
+
+
+.primary-btn:hover {
+
+    background: #14243b;
+
+}
+
+
+.primary-btn:active {
+
+    transform:
+        scale(0.98);
+
+}
+
+
+.primary-btn:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   GOOGLE BUTTON
+========================================================= */
+
+.google-btn {
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    border: 1.5px solid
+        #dcdfe6;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #444;
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+
+}
+
+
+.google-btn:hover {
+
+    background: #f8f9fa;
+
+    border-color: #c9cdd3;
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.06);
+
+}
+
+
+.google-btn img {
+
+    width: 20px;
+
+    height: 20px;
+
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 20px 0;
+
+    color: #999;
+
+    font-size: 0.85rem;
+
+}
+
+
+.divider::before,
+.divider::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #e0e0e0;
+
+}
+
+
+.divider span {
+
+    padding: 0 5px;
+
+}
+
+
+/* =========================================================
+   INFO BOX
+========================================================= */
+
+.info-box {
+
+    padding: 11px 12px;
+
+    margin-bottom: 16px;
+
+    background: #f5f8ff;
+
+    border-left: 3px solid
+        #1d3557;
+
+    border-radius: 6px;
+
+    color: #555;
+
+    font-size: 0.78rem;
+
+    line-height: 1.55;
+
+    text-align: left;
+
+}
+
+
+/* =========================================================
+   MESSAGE / STATUS
+========================================================= */
+
+.message,
+.status-message {
+
+    min-height: 18px;
+
+    margin-top: 12px;
+
+    color: #d9534f;
+
+    font-size: 0.8rem;
+
+    text-align: center;
+
+    line-height: 1.4;
+
+}
+
+
+/* =========================================================
+   HOME / COMMON CONTAINER
+========================================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+}
+
+
+/* =========================================================
+   COMMON HEADER
+========================================================= */
+
+.header {
+
+    width: 100%;
+
+    background: #1d3557;
+
+    color: #ffffff;
+
+    padding: 14px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.header h1 {
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+
+.back-btn {
+
+    border: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 23px;
+
+    padding: 3px 6px;
+
+}
+
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.card,
+.item-card,
+.test-card {
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    border: 1px solid
+        #edf0f3;
+
+    box-shadow:
+        0 3px 10px
+        rgba(0, 0, 0, 0.05);
+
+}
+
+
+/* =========================================================
+   COMMON BUTTONS
+========================================================= */
+
+.view-btn,
+.start-btn,
+.add-more-btn {
+
+    border: none;
+
+    border-radius: 7px;
+
+    padding: 9px 13px;
+
+    background: #1d3557;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.view-btn:hover,
+.start-btn:hover,
+.add-more-btn:hover {
+
+    background: #14243b;
+
+}
+
+
+.delete-btn {
+
+    border: none;
+
+    border-radius: 7px;
+
+    padding: 8px 12px;
+
+    background: #dc3545;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+.delete-btn:hover {
+
+    background: #b02a37;
+
+}
+
+
+/* =========================================================
+   BOTTOM NAVIGATION
+========================================================= */
+
+.bottom-nav {
+
+    position: fixed;
+
+    left: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 100%;
+
+    min-height: 62px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    padding:
+        7px 5px;
+
+    box-shadow:
+        0 -3px 15px
+        rgba(0, 0, 0, 0.08);
+
+    border-top:
+        1px solid #eeeeee;
+
+    z-index: 1000;
+
+}
+
+
+.nav-item {
+
+    flex: 1;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    padding: 5px;
+
+}
+
+
+.nav-item span {
+
+    display: block;
+
+    font-size: 19px;
+
+    margin-bottom: 2px;
+
+}
+
+
+.nav-item.active {
+
+    color: #1d3557;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   ADMIN BADGE
+========================================================= */
+
+.admin-badge {
+
+    display: inline-block;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    background: #dc3545;
+
+    color: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   STUDENT BADGE
+========================================================= */
+
+.student-badge {
+
+    display: inline-block;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    background: #198754;
+
+    color: #ffffff;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-card {
+
+    background: #ffffff;
+
+    padding: 25px 20px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0, 0, 0, 0.06);
+
+}
+
+
+.profile-avatar {
+
+    width: 76px;
+
+    height: 76px;
+
+    margin:
+        0 auto 15px;
+
+    border-radius: 50%;
+
+    background: #1d3557;
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   PROFILE ACTION BUTTONS
+========================================================= */
+
+.logout-btn {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #dc3545;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+}
+
+
+.logout-btn:hover {
+
+    background: #b02a37;
+
+}
+
+
+.delete-account-btn {
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    border: 1px solid #dc3545;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #dc3545;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading {
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+
+    text-align: center;
+
+    padding: 30px 15px;
+
+    color: #777;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 6px;
+
+    height: 6px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: #f1f1f1;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: #c5cbd3;
+
+    border-radius: 10px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #9da5af;
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+
+    body {
+
+        font-size: 14px;
+
+    }
+
+
+    body.auth-body {
+
+        padding: 14px;
+
+        align-items: center;
+
+    }
+
+
+    .auth-container {
+
+        max-width: 100%;
+
+        padding:
+            25px 18px;
+
+        border-radius: 14px;
+
+    }
+
+
+    .auth-container h2 {
+
+        font-size: 1.4rem;
+
+    }
+
+
+    .subtitle {
+
+        font-size: 0.84rem;
+
+    }
+
+
+    .method-select {
+
+        gap: 7px;
+
+    }
+
+
+    .method-btn {
+
+        padding:
+            8px 10px;
+
+        font-size: 0.8rem;
+
+    }
+
+
+    .container {
+
+        padding:
+            15px 12px;
+
+    }
+
+
+    .header {
+
+        padding:
+            13px 14px;
+
+    }
+
+
+    .header h1 {
+
+        font-size: 17px;
+
+    }
+
+
+    .bottom-nav {
+
+        min-height: 60px;
+
+    }
+
+
+    .nav-item {
+
+        font-size: 10px;
+
+    }
+
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+
+    .auth-container {
+
+        padding:
+            22px 14px;
+
+    }
+
+
+    .auth-container h2 {
+
+        font-size: 1.25rem;
+
+    }
+
+
+    .primary-btn {
+
+        padding: 11px;
+
+        font-size: 0.9rem;
+
+    }
+
+
+    .google-btn {
+
+        font-size: 0.82rem;
+
+    }
+
+
+    .nav-item span {
+
+        font-size: 17px;
+
+    }
+
+}

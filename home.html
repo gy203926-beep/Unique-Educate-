@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Home - Learn with Unique Educate
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+
+    <style>
+
+        body {
+            display: block;
+            background: #f4f6f9;
+            padding-bottom: 80px;
+            margin: 0;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+            background: #1e3c72;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+
+        .header h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        .admin-badge {
+            background: #d9534f;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================== */
+
+        .container {
+            padding: 15px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================== */
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 17px 0 10px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .section-subtitle {
+            font-size: 11px;
+            color: #777;
+            margin: -5px 0 12px;
+        }
+
+
+        .add-more-btn {
+            background: #d9534f;
+            color: #fff;
+            border: none;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           GRID
+        ========================== */
+
+        .grid-box {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================== */
+
+        .card {
+            background: #fff;
+            padding: 17px 12px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #1e3c72;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+        }
+
+
+        .card-icon {
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+
+        .card h3 {
+            font-size: 14px;
+            color: #1e3c72;
+            margin: 0 0 5px;
+        }
+
+
+        .card p {
+            font-size: 11px;
+            color: #666;
+            margin: 0;
+        }
+
+
+        .delete-card-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 21px;
+            height: 21px;
+            font-size: 9px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+
+        /* =========================
+           QUICK ACCESS
+        ========================== */
+
+        .quick-card {
+            padding: 20px 12px;
+        }
+
+
+        .quick-card .card-icon {
+            font-size: 28px;
+        }
+
+
+        /* =========================
+           LOADING
+        ========================== */
+
+        .loading-box {
+            grid-column: 1 / -1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+        }
+
+
+        .error-box {
+            grid-column: 1 / -1;
+            background: #fff5f5;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+
+        /* =========================
+           BOTTOM NAVIGATION
+        ========================== */
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 9px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.10);
+            z-index: 1000;
+        }
+
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer;
+            min-width: 55px;
+        }
+
+
+        .nav-item.active,
+        .nav-item:hover {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+
+
+        .nav-item span {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 380px) {
+
+            .grid-box {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="header">
+
+        <h1>
+            Learn with Unique Educate
+        </h1>
+
+
+        <div class="header-right">
+
+            <div id="admin-header-badge"></div>
+
+
+            <div
+                class="profile-icon"
+                onclick="openProfile()"
+                title="Profile"
+            >
+                👤
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================== -->
+
+    <div class="container">
+
+
+        <!-- =========================
+             CLASSES
+        ========================== -->
+
+        <div class="section-title">
+
+            <span>
+                📚 Classes
+            </span>
+
+
+            <span id="add-class-btn-slot"></span>
+
+        </div>
+
+
+        <p class="section-subtitle">
+            अपनी कक्षा चुनें और Notes, PDFs तथा Videos पढ़ें।
+        </p>
+
+
+        <div
+            class="grid-box"
+            id="classes-grid"
+        >
+
+
+            <!-- CLASS 1 - 5 -->
+
+            <div
+                class="card"
+                onclick="openClassGroup('1-5')"
+            >
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Class 1–5
+                </h3>
+
+                <p>
+                    Primary Classes
+                </p>
+
+            </div>
+
+
+
+            <!-- CLASS 6 - 8 -->
+
+            <div
+                class="card"
+                onclick="openClassGroup('6-8')"
+            >
+
+                <div class="card-icon">
+                    📖
+                </div>
+
+                <h3>
+                    Class 6–8
+                </h3>
+
+                <p>
+                    Middle Classes
+                </p>
+
+            </div>
+
+
+
+            <!-- CLASS 9 - 10 -->
+
+            <div
+                class="card"
+                onclick="openClassGroup('9-10')"
+            >
+
+                <div class="card-icon">
+                    🎓
+                </div>
+
+                <h3>
+                    Class 9–10
+                </h3>
+
+                <p>
+                    High School
+                </p>
+
+            </div>
+
+
+
+            <!-- CLASS 11 - 12 -->
+
+            <div
+                class="card"
+                onclick="openClassGroup('11-12')"
+            >
+
+                <div class="card-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Class 11–12
+                </h3>
+
+                <p>
+                    Senior Secondary
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             COMPETITIVE EXAMS
+        ========================== -->
+
+        <div class="section-title">
+
+            <span>
+                🎯 Competitive Exams
+            </span>
+
+
+            <span id="add-exam-btn-slot"></span>
+
+        </div>
+
+
+        <p class="section-subtitle">
+            Competitive Exam की तैयारी के लिए study material।
+        </p>
+
+
+        <div
+            class="grid-box"
+            id="exams-grid"
+        >
+
+            <div class="loading-box">
+                Exams loading...
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             QUICK ACCESS
+        ========================== -->
+
+        <div class="section-title">
+
+            <span>
+                ⚡ Quick Access
+            </span>
+
+        </div>
+
+
+        <div class="grid-box">
+
+
+            <!-- STUDY MATERIAL -->
+
+            <div
+                class="card quick-card"
+                onclick="openNotesPage()"
+            >
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Study Material
+                </h3>
+
+                <p>
+                    PDFs, Notes & Videos
+                </p>
+
+            </div>
+
+
+
+            <!-- MOCK TEST -->
+
+            <div
+                class="card quick-card"
+                onclick="openTestPage()"
+            >
+
+                <div class="card-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Mock Test
+                </h3>
+
+                <p>
+                    Practice & Analyze
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================== -->
+
+    <div class="bottom-nav">
+
+
+        <a
+            href="home.html"
+            class="nav-item active"
+        >
+
+            <span>
+                🏠
+            </span>
+
+            Home
+
+        </a>
+
+
+        <a
+            href="notes.html"
+            class="nav-item"
+        >
+
+            <span>
+                📚
+            </span>
+
+            Notes
+
+        </a>
+
+
+        <a
+            href="test.html"
+            class="nav-item"
+        >
+
+            <span>
+                📝
+            </span>
+
+            Test
+
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="nav-item"
+        >
+
+            <span>
+                👤
+            </span>
+
+            Profile
+
+        </a>
+
+
+    </div>
+
+
+
+<script>
+
+
+/* =========================================================
+   FIREBASE CONFIGURATION
+========================================================= */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyDCVfvXnMNJQLGWZQsT6XBqvcVkltpkMuA",
+
+    authDomain:
+        "learn-with-unique-educate.firebaseapp.com",
+
+    projectId:
+        "learn-with-unique-educate",
+
+    storageBucket:
+        "learn-with-unique-educate.firebasestorage.app",
+
+    messagingSenderId:
+        "64004571178",
+
+    appId:
+        "1:64004571178:web:8b528a06ec0084aa458353",
+
+    measurementId:
+        "G-WXEGX4Y38V"
+
+};
+
+
+/* =========================================================
+   FIREBASE INITIALIZATION
+========================================================= */
+
+if (!firebase.apps.length) {
+
+    firebase.initializeApp(
+        firebaseConfig
+    );
+
+}
+
+
+const db =
+    firebase.firestore();
+
+const auth =
+    firebase.auth();
+
+
+/* =========================================================
+   TEMPORARY ROLE
+========================================================= */
+
+const userRole =
+    localStorage.getItem(
+        "userRole"
+    );
+
+
+/* =========================================================
+   PAGE LOAD
+========================================================= */
+
+window.addEventListener(
+    "load",
+    function () {
+
+        setupAdminUI();
+
+        loadExams();
+
+    }
+);
+
+
+/* =========================================================
+   ADMIN UI
+========================================================= */
+
+function setupAdminUI() {
+
+    if (
+        userRole === "admin"
+    ) {
+
+        document
+            .getElementById(
+                "admin-header-badge"
+            )
+            .innerHTML = `
+                <span class="admin-badge">
+                    ADMIN
+                </span>
+            `;
+
+
+        document
+            .getElementById(
+                "add-class-btn-slot"
+            )
+            .innerHTML = `
+                <button
+                    class="add-more-btn"
+                    onclick="addNewClassModal()"
+                >
+                    + Class
+                </button>
+            `;
+
+
+        document
+            .getElementById(
+                "add-exam-btn-slot"
+            )
+            .innerHTML = `
+                <button
+                    class="add-more-btn"
+                    onclick="addNewExamModal()"
+                >
+                    + Exam
+                </button>
+            `;
+
+    }
+
+}
+
+
+/* =========================================================
+   CLASS GROUP NAVIGATION
+========================================================= */
+
+function openClassGroup(
+    group
+) {
+
+    window.location.href =
+        "class-groups.html?group=" +
+        encodeURIComponent(
+            group
+        );
+
+}
+
+
+/* =========================================================
+   LOAD EXAMS
+========================================================= */
+
+function loadExams() {
+
+    const grid =
+        document.getElementById(
+            "exams-grid"
+        );
+
+
+    db.collection(
+        "exams"
+    )
+    .onSnapshot(
+
+        function (snapshot) {
+
+            let exams = [];
+
+
+            snapshot.forEach(
+                function (doc) {
+
+                    exams.push({
+
+                        id:
+                            doc.id,
+
+                        ...doc.data()
+
+                    });
+
+                }
+            );
+
+
+            if (
+                exams.length === 0
+            ) {
+
+                createDefaultExams();
+
+                return;
+
+            }
+
+
+            renderExams(
+                exams
+            );
+
+        },
+
+
+        function (error) {
+
+            console.error(
+                "Exams error:",
+                error
+            );
+
+
+            grid.innerHTML = `
+                <div class="error-box">
+                    Exams load नहीं हो पाए।
+                    <br>
+                    ${escapeHTML(error.message)}
+                </div>
+            `;
+
+        }
+
+    );
+
+}
+
+
+/* =========================================================
+   DEFAULT EXAMS
+========================================================= */
+
+async function createDefaultExams() {
+
+    const exams = [
+
+        {
+            name:
+                "UPSC / SSC",
+
+            desc:
+                "Civil Services & SSC",
+
+            order:
+                1,
+
+            type:
+                "exam",
+
+            createdAt:
+                firebase.firestore
+                    .FieldValue
+                    .serverTimestamp()
+
+        },
+
+
+        {
+            name:
+                "Banking / Railway",
+
+            desc:
+                "IBPS, SBI, RRB",
+
+            order:
+                2,
+
+            type:
+                "exam",
+
+            createdAt:
+                firebase.firestore
+                    .FieldValue
+                    .serverTimestamp()
+
+        }
+
+    ];
+
+
+    try {
+
+        const batch =
+            db.batch();
+
+
+        exams.forEach(
+            function (item) {
+
+                const ref =
+                    db.collection(
+                        "exams"
+                    ).doc();
+
+
+                batch.set(
+                    ref,
+                    item
+                );
+
+            }
+        );
+
+
+        await batch.commit();
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Default exams error:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER EXAMS
+========================================================= */
+
+function renderExams(
+    exams
+) {
+
+    const grid =
+        document.getElementById(
+            "exams-grid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    exams.sort(
+        function (a, b) {
+
+            return (
+                (a.order || 99) -
+                (b.order || 99)
+            );
+
+        }
+    );
+
+
+    exams.forEach(
+        function (exam) {
+
+            const name =
+                exam.name ||
+                "Exam";
+
+
+            const desc =
+                exam.desc ||
+                "Competitive Exam";
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "card";
+
+
+            card.onclick =
+                function () {
+
+                    openCompetitive(
+                        name
+                    );
+
+                };
+
+
+            card.innerHTML = `
+
+                <div class="card-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    ${escapeHTML(name)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(desc)}
+                </p>
+
+            `;
+
+
+            if (
+                userRole === "admin"
+            ) {
+
+                const deleteBtn =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                deleteBtn.className =
+                    "delete-card-btn";
+
+
+                deleteBtn.innerText =
+                    "×";
+
+
+                deleteBtn.title =
+                    "Delete Exam";
+
+
+                deleteBtn.onclick =
+                    function (event) {
+
+                        event.stopPropagation();
+
+                        deleteExam(
+                            exam.id,
+                            name
+                        );
+
+                    };
+
+
+                card.appendChild(
+                    deleteBtn
+                );
+
+            }
+
+
+            grid.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ADD CLASS
+========================================================= */
+
+async function addNewClassModal() {
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin class add kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    const name =
+        prompt(
+            "Class ka naam dalein:",
+            "Class 13"
+        );
+
+
+    if (!name) {
+        return;
+    }
+
+
+    const desc =
+        prompt(
+            "Class ka description:",
+            "Study Material"
+        );
+
+
+    if (!desc) {
+        return;
+    }
+
+
+    const order =
+        prompt(
+            "Serial Number:",
+            "13"
+        );
+
+
+    try {
+
+        await db.collection(
+            "classes"
+        ).add({
+
+            name:
+                name.trim(),
+
+            desc:
+                desc.trim(),
+
+            order:
+                Number(order) || 99,
+
+            type:
+                "class",
+
+            createdAt:
+                firebase.firestore
+                    .FieldValue
+                    .serverTimestamp()
+
+        });
+
+
+        alert(
+            "✅ Class add ho gayi."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Class add Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ADD EXAM
+========================================================= */
+
+async function addNewExamModal() {
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin exam add kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    const name =
+        prompt(
+            "Exam ka naam dalein:",
+            "NEET / JEE"
+        );
+
+
+    if (!name) {
+        return;
+    }
+
+
+    const desc =
+        prompt(
+            "Exam ka description:",
+            "Competitive Exam"
+        );
+
+
+    if (!desc) {
+        return;
+    }
+
+
+    try {
+
+        await db.collection(
+            "exams"
+        ).add({
+
+            name:
+                name.trim(),
+
+            desc:
+                desc.trim(),
+
+            type:
+                "exam",
+
+            createdAt:
+                firebase.firestore
+                    .FieldValue
+                    .serverTimestamp()
+
+        });
+
+
+        alert(
+            "✅ Exam add ho gaya."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Exam add Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DELETE CLASS
+========================================================= */
+
+async function deleteClass(
+    id,
+    name
+) {
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin class delete kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !confirm(
+            "Kya aap '" +
+            name +
+            "' ko delete karna chahte hain?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        await db
+            .collection(
+                "classes"
+            )
+            .doc(id)
+            .delete();
+
+
+        alert(
+            "✅ Class delete ho gayi."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Delete Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DELETE EXAM
+========================================================= */
+
+async function deleteExam(
+    id,
+    name
+) {
+
+    if (
+        userRole !== "admin"
+    ) {
+
+        alert(
+            "Sirf Admin exam delete kar sakta hai."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !confirm(
+            "Kya aap '" +
+            name +
+            "' ko delete karna chahte hain?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        await db
+            .collection(
+                "exams"
+            )
+            .doc(id)
+            .delete();
+
+
+        alert(
+            "✅ Exam delete ho gaya."
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Delete Error: " +
+            error.message
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   OPEN COMPETITIVE EXAM
+========================================================= */
+
+function openCompetitive(
+    examName
+) {
+
+    window.location.href =
+        "classes.html?type=exam&val=" +
+        encodeURIComponent(
+            examName
+        );
+
+}
+
+
+/* =========================================================
+   OPEN NOTES
+========================================================= */
+
+function openNotesPage() {
+
+    window.location.href =
+        "notes.html";
+
+}
+
+
+/* =========================================================
+   OPEN TEST
+========================================================= */
+
+function openTestPage() {
+
+    window.location.href =
+        "test.html";
+
+}
+
+
+/* =========================================================
+   OPEN PROFILE
+========================================================= */
+
+function openProfile() {
+
+    window.location.href =
+        "profile.html";
+
+}
+
+
+/* =========================================================
+   HTML SECURITY
+========================================================= */
+
+function escapeHTML(
+    value
+) {
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+</script>
+
+</body>
+
+</html>
+
+       
